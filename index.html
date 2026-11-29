@@ -237,9 +237,6 @@ dialog[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
       <div class="slides" id="slides"></div>
       <div class="hero-top mono"><span id="slideLabel">01 / Z!PO</span><span>São Paulo, BR</span></div>
 
-      <figure class="sticker s1" data-depth="18"><img src="img/c-sapo.webp" alt=""></figure>
-      <figure class="sticker s2" data-depth="-12"><img src="img/c-movie.webp" alt=""></figure>
-      <figure class="sticker s3" data-depth="26"><img src="img/c-textura.webp" alt=""></figure>
 
       <div class="name">
         <p class="blurb">Diretor de arte. Branding, embalagem, poster e campanha.</p>
@@ -264,9 +261,9 @@ dialog[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
     <span class="hand h1t" aria-hidden="true">passa o mouse</span>
     <ul id="words">
       <li data-img="img/p-zipo-3.jpg">Branding</li>
-      <li data-img="img/c-zipo.webp">Embalagem</li>
-      <li data-img="img/c-spaten.webp">Poster</li>
-      <li data-img="img/c-gol.webp">Campanha</li>
+      <li data-img="img/p-zipo-4.jpg">Embalagem</li>
+      <li data-img="img/p-spaten.jpg">Poster</li>
+      <li data-img="img/p-gol.jpg">Campanha</li>
     </ul>
     <span class="hand h2t" aria-hidden="true">feito em SP</span>
     <p class="intro"><strong>Ryan Freitas, diretor de arte em São Paulo.</strong> Identidade visual, embalagem, poster e peças de campanha, do conceito à arte final.</p>
@@ -347,26 +344,26 @@ dialog[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
 const BH="https://www.behance.net/gallery/";
 const P={
   zipo:{t:"Z!PO",tags:"Branding / Embalagem",txt:"Identidade visual e embalagens da Z!PO, marca de snacks.",c:"#f2553f",fg:"#1a0d0a",cover:"img/p-zipo-1.mp4",poster:"img/p-zipo-1-poster.jpg",url:BH+"244583519/ZPO-Branding-Packaging",gal:["img/p-zipo-1.mp4","img/p-zipo-2.mp4","img/p-zipo-3.jpg","img/p-zipo-4.jpg","img/p-zipo-5.jpg"]},
-  pime:{t:"PIME",tags:"Identidade visual",txt:"Identidade visual da PIME, disciplina do Centro Universitário Belas Artes de São Paulo.",c:"#2f86d6",fg:"#fff",cover:"img/c-pime.webp",url:BH+"249984105/PIME-Identidade-Visual",gal:["img/pime-1.jpg","img/p-pime.png","img/pime-2.jpg","img/pime-3.jpg","img/pime-4.jpg","img/pime-5.jpg","img/pime-6.jpg","img/pime-7.jpg","img/pime-8.jpg","img/pime-9.jpg"]},
+  pime:{t:"PIME",tags:"Identidade visual",txt:"Identidade visual da PIME, disciplina do Centro Universitário Belas Artes de São Paulo.",c:"#2f86d6",fg:"#fff",cover:"img/pime-1.jpg",url:BH+"249984105/PIME-Identidade-Visual",gal:["img/pime-1.jpg","img/p-pime.png","img/pime-2.jpg","img/pime-3.jpg","img/pime-4.jpg","img/pime-5.jpg","img/pime-6.jpg","img/pime-7.jpg","img/pime-8.jpg","img/pime-9.jpg"]},
   livro:{t:"Cadê Meu Livro",tags:"UI/UX · TCC Etec",txt:"Projeto de TCC na Etec. Biblioteca virtual com acervo, resenhas e comunidade de leitores.",c:"#e3d76c",cover:"img/u-livro.jpg",url:"https://www.figma.com/file/zeCWJleaw2OhYDkfonZV2W/TCC",lk:"Abrir no Figma ↗",gal:["img/u-livro.jpg"]},
   etec:{t:"Agendamento Etec",tags:"UI/UX · Site",txt:"Site para agendamento na Etec.",c:"#f4f6f8",cover:"img/u-etec.jpg",url:"https://www.figma.com/file/nm0FYY2a86WWDpz5A8VWQN/agendamento",lk:"Abrir no Figma ↗",gal:["img/u-etec.jpg"]},
   mc:{t:"App McDonald's",tags:"UI/UX · Redesign",txt:"Redesign do app do McDonald's.",c:"#ffc72c",cover:"img/u-mc.jpg",url:"https://www.figma.com/file/wDQ8R1eyVSJYLxZSuW6LMG/FIGMA-APP-MC",lk:"Abrir no Figma ↗",gal:["img/u-mc.jpg"]},
-  gol:{t:"Gol de Ofertas",tags:"Campanha / Motion",txt:"Campanha para Bradesco Vida e Previdência.",c:"#0d4d2a",fg:"#ecebe4",cover:"img/c-gol.webp",url:BH+"253891725/Gol-de-Ofertas-Campaign-Bradesco-Vida-e-Previdencia",gal:["img/p-gol.jpg"]},
+  gol:{t:"Gol de Ofertas",tags:"Campanha / Motion",txt:"Campanha para Bradesco Vida e Previdência.",c:"#0d4d2a",fg:"#ecebe4",cover:"img/p-gol.jpg",url:BH+"253891725/Gol-de-Ofertas-Campaign-Bradesco-Vida-e-Previdencia",gal:["img/p-gol.jpg"]},
   movie:{t:"Movie Posters V.1",tags:"Poster",txt:"Coleção de posters de filmes.",c:"#1f0b0b",fg:"#ff6a5c",cover:"img/p-movie.mp4",poster:"img/p-movie-poster.jpg",url:BH+"245634823/MOVIE-POSTER-POSTERS-COLLECTION-V1",gal:["img/p-movie.mp4"]},
-  suor:{t:"30 Anos Suor e Cerveja",tags:"Estampa / Selo",txt:"Camiseta e selo comemorativo dos 30 anos do Suor e Cerveja Futsal, de Guarulhos.",c:"#ecebe4",fg:"#111110",cover:"img/c-suor.webp",url:BH+"244096797/30-Anos-Suor-e-Cerveja",gal:["img/p-suor.jpg"]},
+  suor:{t:"30 Anos Suor e Cerveja",tags:"Estampa / Selo",txt:"Camiseta e selo comemorativo dos 30 anos do Suor e Cerveja Futsal, de Guarulhos.",c:"#ecebe4",fg:"#111110",cover:"img/p-suor.jpg",url:BH+"244096797/30-Anos-Suor-e-Cerveja",gal:["img/p-suor.jpg"]},
   fgv:{t:"10 Anos FGV Finance",tags:"Selo / Branding",txt:"Selo dos 10 anos da FGV Finance.",c:"#16233b",fg:"#dfe6f2",cover:"img/c-fgv.webp",url:BH+"239253651/10-Anos-FGV-FINANCE",gal:["img/c-fgv.webp"]},
   spaten:{t:"Spaten",tags:"Poster / Ambev",txt:"Poster Cerveja Spaten, Ambev.",url:BH+"163520107/Poster-Cerveja-Spaten-Ambev",cover:"img/p-spaten.jpg",gal:["img/p-spaten.jpg"]},
   coca:{t:"Coca-Cola",tags:"Poster",txt:"Poster Coca-Cola.",url:BH+"162378949/Poster-Coca-Cola",cover:"img/p-coca.jpg",gal:["img/p-coca.jpg"]},
   sapo:{t:"Sapo Mágico",tags:"Manipulação de imagem",txt:"Treino de manipulação de imagem. O sapo foi gerado com IA e o resto montado à mão.",url:BH+"163010799/Poster-Sapo-Magico-Treinando-manipulacao-de-Imagem",cover:"img/p-sapo.jpg",gal:["img/p-sapo.jpg"]},
-  prev:{t:"Poster Prevenção",tags:"Poster / Estudo",txt:"Como eu faria um poster sobre prevenção para o Governo.",url:BH+"168701689/Como-eu-faria-um-poster-sobre-prevencao-para-o-Governo",cover:"img/c-prevencao.webp",gal:["img/p-prevencao.png"]},
-  textura:{t:"Textura 3D",tags:"Linguagem visual · 2023",txt:"Linguagem visual com textura 3D no Illustrator.",url:BH+"173100801/Linguagem-Visual-Textura-3D",cover:"img/c-textura.webp",gal:["img/p-textura.png"]},
-  logo:{t:"Logofolio",tags:"Logos · 2023",txt:"Logofolio 2023.",url:BH+"162197893/Logofolio-2023",cover:"img/c-logofolio.webp",gal:["img/p-logofolio.png"]}
+  prev:{t:"Poster Prevenção",tags:"Poster / Estudo",txt:"Como eu faria um poster sobre prevenção para o Governo.",url:BH+"168701689/Como-eu-faria-um-poster-sobre-prevencao-para-o-Governo",cover:"img/p-prevencao.png",gal:["img/p-prevencao.png"]},
+  textura:{t:"Textura 3D",tags:"Linguagem visual · 2023",txt:"Linguagem visual com textura 3D no Illustrator.",url:BH+"173100801/Linguagem-Visual-Textura-3D",cover:"img/p-textura.png",gal:["img/p-textura.png"]},
+  logo:{t:"Logofolio",tags:"Logos · 2023",txt:"Logofolio 2023.",url:BH+"162197893/Logofolio-2023",cover:"img/p-logofolio.png",gal:["img/p-logofolio.png"]}
 };
 const isVid=s=>s.endsWith(".mp4");
 const media=(s,poster)=>isVid(s)?`<video src="${s}" ${poster?`poster="${poster}"`:""} muted loop playsinline autoplay></video>`:`<img src="${s}" alt="" loading="lazy">`;
 
 /* panels */
-document.getElementById("panels").innerHTML=["zipo","pime","gol","movie","suor","fgv"].map(k=>{const p=P[k];return `
+document.getElementById("panels").innerHTML=["zipo","gol","pime","movie","suor"].map(k=>{const p=P[k];return `
 <button class="panel" data-k="${k}" style="--c:${p.c};--t:${p.fg}">
   <div class="media">${media(p.cover,p.poster)}</div>
   <div class="copy">
@@ -397,9 +394,9 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
 /* hero slides */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const S=[["img/p-zipo-2-poster.jpg","Z!PO"],["img/c-gol.webp","Gol de Ofertas"],["img/p-spaten.jpg","Spaten"],["img/p-movie-poster.jpg","Movie Posters"],["img/c-suor.webp","Suor e Cerveja"],["img/p-sapo.jpg","Sapo Mágico"],["img/p-coca.jpg","Coca-Cola"],["img/c-fgv.webp","FGV Finance"]];
+const S=[["img/p-zipo-3.jpg","Z!PO","50% 50%"],["img/p-coca.jpg","Coca-Cola","50% 40%"],["img/p-gol.jpg","Gol de Ofertas","50% 40%"],["img/p-sapo.jpg","Sapo Mágico","60% 55%"],["img/p-zipo-4.jpg","Z!PO","50% 50%"],["img/p-spaten.jpg","Spaten","40% 35%"],["img/p-suor.jpg","Suor e Cerveja","50% 30%"]];
 const sl=document.getElementById("slides");
-sl.innerHTML=S.map(([s],i)=>`<img src="${s}" alt="" ${i?'loading="lazy"':""} class="${i?"":"on"}">`).join("");
+sl.innerHTML=S.map(([s,,o],i)=>`<img src="${s}" style="object-position:${o}" alt="" ${i?'loading="lazy"':""} class="${i?"":"on"}">`).join("");
 let si=0;const imgs=sl.children;
 function go(n){imgs[si].classList.remove("on");si=(n+S.length)%S.length;imgs[si].classList.add("on");slideLabel.textContent=String(si+1).padStart(2,"0")+" / "+S[si][1].toUpperCase();}
 if(!reduce)setInterval(()=>go(si+1),2600);
