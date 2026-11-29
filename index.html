@@ -65,17 +65,16 @@ img,video{max-width:100%;display:block}
 .sticker{transform:rotate(var(--r))}
 
 /* TAPE */
-.tapes{position:relative;height:190px;overflow:hidden;margin-top:-30px;z-index:3}
-.band{position:absolute;left:-5%;width:110%;display:flex;overflow:hidden;white-space:nowrap}
-.band.b1{top:58px;transform:rotate(-3deg);background:var(--acc);color:var(--ink);padding-block:10px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.band.b2{top:94px;transform:rotate(2.4deg);height:38px;background:repeating-linear-gradient(-45deg,var(--acc) 0 22px,var(--ink) 22px 44px);border-block:3px solid var(--ink)}
-.track{display:flex;flex-shrink:0;animation:roll 28s linear infinite}
-.b1 .track span{font-family:var(--f-display);font-size:30px;text-transform:uppercase;padding-inline:18px}
-.b1 .track span::after{content:"✦";padding-left:36px;font-size:20px;vertical-align:4px}
+.tapes{position:relative;margin-top:56px;border-block:1px solid var(--line);overflow:hidden;z-index:3}
+.band{display:flex;overflow:hidden;white-space:nowrap;padding-block:18px}
+.track{display:flex;flex-shrink:0;animation:roll 70s linear infinite}
+.track span{font-family:var(--f-body);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-inline:28px;display:inline-flex;align-items:center}
+.track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc);margin-left:56px}
 @keyframes roll{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
 
 /* STATEMENT */
-.statement{position:relative;padding-block:30px 90px}
+.statement{position:relative;padding-block:80px 90px}
 .statement ul{list-style:none;margin:0;padding:0}
 .statement li{font-family:var(--f-display);text-transform:uppercase;color:var(--acc);font-size:clamp(64px,13.5vw,210px);line-height:.86;cursor:default;width:max-content;max-width:100%;transition:color .2s,transform .25s}
 .statement li:nth-child(2){margin-left:12vw}.statement li:nth-child(4){margin-left:6vw}
@@ -255,8 +254,7 @@ dialog[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
   </section>
 
   <div class="tapes" aria-hidden="true">
-    <div class="band b2"></div>
-    <div class="band b1">
+    <div class="band">
       <div class="track"><span>Branding</span><span>Embalagem</span><span>Poster</span><span>Campanha</span><span>Motion</span><span>Manipulação de imagem</span></div>
       <div class="track"><span>Branding</span><span>Embalagem</span><span>Poster</span><span>Campanha</span><span>Motion</span><span>Manipulação de imagem</span></div>
     </div>
