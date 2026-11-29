@@ -1,0 +1,427 @@
+<title>Ryan Freitas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Permanent+Marker&display=swap">
+<style>
+/* Layout: parede de cartaz. Tipo condensado gigante, fitas cruzadas, painéis editoriais coloridos por projeto, ingressos para contratar. */
+:root{
+  --ink:#111110; --ink-2:#1b1b19; --paper:#ecebe4; --mute:#9a998f;
+  --acc:#ff2e1f; --acc-2:#ff6b5e; --line:rgba(236,235,228,.14);
+  --f-display:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-hand:"Permanent Marker","Comic Sans MS",cursive;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --gutr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.5;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.wrap{padding-left:var(--gut);padding-right:var(--gutr);max-width:1440px;margin-inline:auto}
+.mono{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.hand{font-family:var(--f-hand);text-transform:lowercase;font-weight:400}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(17,17,16,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding-block:12px}
+.brand{font-family:var(--f-display);font-size:24px;text-transform:uppercase;text-decoration:none;letter-spacing:.01em;line-height:1}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{text-decoration:none;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);transition:color .2s}
+.nav nav a:hover{color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;border-radius:99px;padding:6px 12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* HERO */
+.hero{padding-block:18px 0}
+.frame{position:relative;border:1.5px solid var(--acc);border-radius:22px;overflow:hidden;min-height:min(78vh,760px);display:grid;align-content:end;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);filter:saturate(1.15) contrast(1.05)}
+.slides img.on{opacity:1;transform:scale(1);transition:transform 2.6s ease-out}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,17,16,.25) 0%,rgba(17,17,16,.15) 40%,rgba(17,17,16,.88) 100%)}
+.hero-top{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px}
+.hero-top span{background:rgba(17,17,16,.7);padding:5px 9px;border-radius:6px}
+.name{position:relative;padding:0 18px 10px}
+.name h1{margin:0;font-family:var(--f-display);font-weight:400;text-transform:uppercase;color:var(--acc);line-height:.82;font-size:clamp(84px,19.5vw,300px);letter-spacing:-.005em;
+  text-shadow:0 0 22px rgba(255,46,31,.55),0 0 2px rgba(255,46,31,.9)}
+.name h1 span{display:block}
+.name h1 .l2{padding-left:9vw}
+.blurb{position:absolute;right:22px;top:clamp(10px,3vw,40px);max-width:220px;font-family:var(--f-display);font-size:clamp(15px,1.6vw,22px);line-height:1.02;text-transform:uppercase;text-align:right}
+.tag-red{position:absolute;color:var(--paper);font-size:clamp(34px,5vw,72px);transform:rotate(-9deg);left:clamp(150px,40vw,620px);top:-0.2em;text-shadow:0 2px 0 rgba(0,0,0,.4);pointer-events:none}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:14px 18px 18px;border-top:1px solid var(--line);background:rgba(17,17,16,.5)}
+.hero-foot b{color:var(--acc);font-weight:700}
+.sticker{position:absolute;z-index:2;background:var(--paper);padding:7px 7px 22px;box-shadow:0 14px 30px rgba(0,0,0,.45);width:clamp(96px,12vw,170px);will-change:transform}
+.sticker img{aspect-ratio:1;object-fit:cover;width:100%}
+.sticker::after{content:"";position:absolute;top:-10px;left:50%;width:56px;height:20px;margin-left:-28px;background:rgba(255,46,31,.75);transform:rotate(-4deg)}
+.s1{top:12%;left:6%;--r:-8deg}.s2{top:9%;right:28%;--r:6deg}.s3{top:34%;right:6%;--r:-4deg}
+.sticker{transform:rotate(var(--r))}
+
+/* TAPE */
+.tapes{position:relative;height:190px;overflow:hidden;margin-top:-30px;z-index:3}
+.band{position:absolute;left:-5%;width:110%;display:flex;overflow:hidden;white-space:nowrap}
+.band.b1{top:58px;transform:rotate(-3deg);background:var(--acc);color:var(--ink);padding-block:10px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.band.b2{top:94px;transform:rotate(2.4deg);height:38px;background:repeating-linear-gradient(-45deg,var(--acc) 0 22px,var(--ink) 22px 44px);border-block:3px solid var(--ink)}
+.track{display:flex;flex-shrink:0;animation:roll 28s linear infinite}
+.b1 .track span{font-family:var(--f-display);font-size:30px;text-transform:uppercase;padding-inline:18px}
+.b1 .track span::after{content:"✦";padding-left:36px;font-size:20px;vertical-align:4px}
+@keyframes roll{to{transform:translateX(-100%)}}
+
+/* STATEMENT */
+.statement{position:relative;padding-block:30px 90px}
+.statement ul{list-style:none;margin:0;padding:0}
+.statement li{font-family:var(--f-display);text-transform:uppercase;color:var(--acc);font-size:clamp(64px,13.5vw,210px);line-height:.86;cursor:default;width:max-content;max-width:100%;transition:color .2s,transform .25s}
+.statement li:nth-child(2){margin-left:12vw}.statement li:nth-child(4){margin-left:6vw}
+.statement li:hover{color:var(--paper);transform:translateX(12px)}
+.statement .hand{position:absolute;color:var(--paper);font-size:clamp(22px,3vw,40px)}
+.h1t{top:8px;left:38%;transform:rotate(-6deg)}.h2t{bottom:40px;right:10%;transform:rotate(5deg);color:var(--acc)!important}
+.peek{position:fixed;left:0;top:0;width:260px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) rotate(-4deg) scale(.9);transition:opacity .2s,scale .2s;border:6px solid var(--paper);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.peek.on{opacity:1}
+.peek img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.intro{max-width:46ch;margin-top:44px;color:var(--mute);font-size:18px}
+.intro strong{color:var(--paper);font-weight:500}
+
+/* SECTION HEAD */
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px}
+.shead h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(52px,8vw,120px);line-height:.86;text-transform:uppercase;text-shadow:0 0 18px rgba(236,235,228,.25)}
+.shead .mono{color:var(--mute);text-align:right}
+
+/* PROJECT PANELS */
+.work{padding-block:40px 60px}
+.panels{display:grid;gap:22px}
+.panel{display:grid;grid-template-columns:1.15fr 1fr;border-radius:20px;overflow:hidden;background:var(--c);color:var(--t);min-height:440px;cursor:pointer;position:relative;text-align:left;border:0;padding:0;font:inherit;width:100%}
+.panel:nth-child(even){grid-template-columns:1fr 1.15fr}
+.panel:nth-child(even) .media{order:2}
+.media{position:relative;overflow:hidden;background:#000}
+.media img,.media video{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.panel:hover .media img,.panel:hover .media video{transform:scale(1.045)}
+.copy{display:flex;flex-direction:column;padding:22px 26px 24px;min-width:0}
+.copy .top{display:flex;justify-content:space-between;gap:12px;opacity:.8}
+.copy h3{margin:auto 0 14px;font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(46px,6vw,96px);line-height:.88;text-wrap:balance}
+.copy p{margin:0 0 20px;max-width:40ch;font-size:16px}
+.copy .bot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid color-mix(in srgb,var(--t) 25%,transparent);padding-top:12px}
+.go{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+.go::after{content:"→";transition:transform .25s}
+.panel:hover .go::after{transform:translateX(6px)}
+.boxed{position:absolute;inset:auto auto 14px 14px;background:var(--c);color:var(--t);padding:4px 8px;border-radius:5px}
+
+/* POSTERS */
+.posters{padding-block:50px 60px;position:relative}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);padding-top:18px}
+.poster{position:relative;background:none;border:0;padding:0;cursor:pointer;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1);text-align:left;color:inherit;font:inherit}
+.poster img{width:100%;aspect-ratio:1400/1980;object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.poster::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(236,235,228,.78);transform:rotate(3deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.poster:hover{transform:rotate(0) translateY(-8px)}
+.poster figcaption{margin-top:14px;display:flex;justify-content:space-between;gap:10px}
+.poster figcaption b{font-family:var(--f-display);font-weight:400;font-size:26px;text-transform:uppercase;line-height:1}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.mini{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;color:inherit;font:inherit;text-align:left;transition:border-color .2s}
+.mini:hover{border-color:var(--acc)}
+.mini img{aspect-ratio:808/632;width:100%;object-fit:cover}
+.mini div{padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mini b{font-family:var(--f-display);font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.05}
+/* UI/UX */
+.ux{padding-block:50px 60px;position:relative}
+.ux-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ux-card{display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:0;border-radius:18px;overflow:hidden;cursor:pointer;padding:0;font:inherit;text-align:left;transition:transform .3s}
+.ux-card:hover{transform:translateY(-6px)}
+.ux-card:first-child{grid-column:1/-1}
+.ux-card .shot{background:var(--c);overflow:hidden}
+.ux-card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ux-card:first-child img{aspect-ratio:2/1}
+.ux-card:hover img{transform:scale(1.03)}
+.ux-card .info{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:16px 20px 18px;flex-wrap:wrap}
+.ux-card b{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,3.4vw,52px);text-transform:uppercase;line-height:.92}
+.ux-card .mono{opacity:.7}
+.ux .hand.t{position:absolute;left:44%;top:30px;color:var(--paper);font-size:clamp(24px,3vw,40px);transform:rotate(-5deg)}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:26px}
+.mailrow span{font-family:var(--f-display);font-size:clamp(26px,4vw,48px);text-transform:lowercase;user-select:all;overflow-wrap:anywhere;min-width:0}
+.copy-btn{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.copy-btn:hover{border-color:var(--acc);color:var(--acc)}
+.posters .hand.t{position:absolute;right:4%;top:40px;color:var(--acc);font-size:clamp(26px,3.4vw,46px);transform:rotate(-7deg)}
+
+/* TICKETS */
+.hire{padding-block:50px 70px}
+.tickets{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ticket{display:grid;grid-template-columns:1fr 92px;background:var(--ink-2);color:var(--paper);border-radius:14px;min-height:240px;position:relative;
+  -webkit-mask:radial-gradient(circle 11px at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle 11px at calc(100% - 92px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 92px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  transition:transform .3s}
+.ticket:hover{transform:rotate(-1deg) translateY(-4px)}
+.ticket.alt{background:var(--acc);color:#fff}
+.ticket .main{padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ticket h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,4.6vw,68px);line-height:.9;text-transform:uppercase}
+.ticket p{margin:0;max-width:34ch;opacity:.8}
+.ticket .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-family:var(--f-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:6px;transition:transform .2s}
+.ticket.alt .btn{background:var(--ink);color:var(--paper)}
+.btn:hover{transform:translateY(-2px)}
+.stub{border-left:2px dashed currentColor;opacity:.9;display:flex;align-items:center;justify-content:center;position:relative}
+.stub i{width:50px;height:78%;background:repeating-linear-gradient(0deg,currentColor 0 3px,transparent 3px 5px,currentColor 5px 6px,transparent 6px 10px,currentColor 10px 14px,transparent 14px 16px)}
+.stub span{position:absolute;bottom:10px;font-size:9px}
+
+/* FOOTER */
+.foot{border-top:1px solid var(--line);padding-block:40px 30px;overflow:hidden}
+.big{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(64px,15vw,230px);line-height:.98;letter-spacing:.035em;color:transparent;-webkit-text-stroke:1.5px var(--acc);margin:0 0 24px;transition:color .4s}
+.big:hover{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.links a{text-decoration:none;font-family:var(--f-display);font-size:28px;text-transform:uppercase;border-bottom:2px solid transparent}
+.links a:hover{border-color:var(--acc);color:var(--acc)}
+
+/* OVERLAY */
+dialog{border:0;padding:0;background:var(--ink);color:var(--paper);width:min(1100px,100%);max-width:100%;max-height:100%;height:100%;margin:0 0 0 auto;border-left:1.5px solid var(--acc)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dlg-head{position:sticky;top:0;z-index:2;background:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(18px,env(safe-area-inset-right,0px)) 14px 18px;border-bottom:1px solid var(--line)}
+.x{background:var(--paper);color:var(--ink);border:0;border-radius:99px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;padding:8px 14px;cursor:pointer;text-transform:uppercase}
+.dlg-body{padding:24px 18px 50px}
+.dlg-body h3{font-family:var(--f-display);font-weight:400;font-size:clamp(48px,8vw,110px);line-height:.86;text-transform:uppercase;margin:0 0 14px;color:var(--acc)}
+.dlg-body p{max-width:56ch;color:var(--mute);margin:0 0 18px;font-size:17px}
+.gal{display:grid;gap:14px;margin-top:26px}
+.gal img,.gal video{width:100%;border-radius:10px}
+
+/* CURSOR */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;width:12px;height:12px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none;align-items:center;justify-content:center;color:var(--ink);font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.08em}
+.cur.big2{width:64px;height:64px}
+@media (pointer:fine){.cur{display:flex}}
+
+@media (max-width:860px){
+  .panel,.panel:nth-child(even){grid-template-columns:1fr;min-height:0}
+  .panel:nth-child(even) .media{order:0}
+  .media{aspect-ratio:16/10}
+  .tickets,.minis,.ux-grid{grid-template-columns:1fr}
+  .ux-card:first-child img{aspect-ratio:16/9}
+  .wall{grid-template-columns:1fr 1fr}
+  .wall .poster:nth-child(3){grid-column:1/-1;width:60%;justify-self:center}
+  .nav nav{display:none}
+  .nav .pill{margin-left:auto}
+  .blurb{display:none}
+  .s2{display:none}
+  .frame{min-height:560px}
+}
+@media (max-width:480px){
+  .s1{top:18%;left:auto;right:8%}
+  .s3{display:none}
+  .ticket{grid-template-columns:1fr 64px;-webkit-mask:none;mask:none}
+  .stub i{width:34px}
+  .hero-top span:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#topo" class="brand">Ryan Freitas</a>
+    <nav aria-label="Seções">
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#posters">Posters</a>
+      <a href="#uiux">UI/UX</a>
+      <a href="#contratar">Contratar</a>
+    </nav>
+    <a class="pill" href="#contratar"><i></i>Disponível</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero wrap">
+    <div class="frame" id="frame">
+      <div class="slides" id="slides"></div>
+      <div class="hero-top mono"><span id="slideLabel">01 / Z!PO</span><span>São Paulo, BR</span></div>
+
+      <figure class="sticker s1" data-depth="18"><img src="img/c-sapo.webp" alt=""></figure>
+      <figure class="sticker s2" data-depth="-12"><img src="img/c-movie.webp" alt=""></figure>
+      <figure class="sticker s3" data-depth="26"><img src="img/c-textura.webp" alt=""></figure>
+
+      <div class="name">
+        <p class="blurb">Diretor de arte. Branding, embalagem, poster e campanha.</p>
+        <h1><span>Ryan</span><span class="l2">Freitas</span></h1>
+      </div>
+      <div class="hero-foot mono">
+        <span>Diretor de arte</span>
+        <span>Freelance <b>+</b> tempo integral</span>
+        <span>Photoshop / Illustrator / After Effects</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tapes" aria-hidden="true">
+    <div class="band b2"></div>
+    <div class="band b1">
+      <div class="track"><span>Branding</span><span>Embalagem</span><span>Poster</span><span>Campanha</span><span>Motion</span><span>Manipulação de imagem</span></div>
+      <div class="track"><span>Branding</span><span>Embalagem</span><span>Poster</span><span>Campanha</span><span>Motion</span><span>Manipulação de imagem</span></div>
+    </div>
+  </div>
+
+  <section class="statement wrap">
+    <span class="hand h1t" aria-hidden="true">passa o mouse</span>
+    <ul id="words">
+      <li data-img="img/p-zipo-3.jpg">Branding</li>
+      <li data-img="img/c-zipo.webp">Embalagem</li>
+      <li data-img="img/c-spaten.webp">Poster</li>
+      <li data-img="img/c-gol.webp">Campanha</li>
+    </ul>
+    <span class="hand h2t" aria-hidden="true">feito em SP</span>
+    <p class="intro"><strong>Ryan Freitas, diretor de arte em São Paulo.</strong> Identidade visual, embalagem, poster e peças de campanha, do conceito à arte final.</p>
+  </section>
+
+  <section class="work wrap" id="trabalhos">
+    <div class="shead"><h2>Trabalhos</h2><span class="mono">Seleção<br>do Behance</span></div>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <section class="posters wrap" id="posters">
+    <span class="hand t" aria-hidden="true">coleção</span>
+    <div class="shead"><h2>Posters</h2><span class="mono">Manipulação<br>de imagem</span></div>
+    <div class="wall" id="wall"></div>
+    <div class="minis" id="minis"></div>
+  </section>
+
+  <section class="ux wrap" id="uiux">
+    <span class="hand t" aria-hidden="true">no figma</span>
+    <div class="shead"><h2>UI/UX</h2><span class="mono">Sites<br>e apps</span></div>
+    <div class="ux-grid" id="uxGrid"></div>
+  </section>
+
+  <section class="hire wrap" id="contratar">
+    <div class="shead"><h2>Contratar</h2><span class="mono">São Paulo<br>ou remoto</span></div>
+    <div class="tickets">
+      <article class="ticket">
+        <div class="main">
+          <span class="mono">Nº 001 · por projeto</span>
+          <h3>Freelance</h3>
+          <p>Identidade, embalagem, key visual ou poster.</p>
+          <div class="row"><span class="mono">Disponível</span><a class="btn" href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Falar comigo</a></div>
+        </div>
+        <div class="stub"><i></i><span class="mono">RYN-01</span></div>
+      </article>
+      <article class="ticket alt">
+        <div class="main">
+          <span class="mono">Nº 002 · time fixo</span>
+          <h3>Tempo integral</h3>
+          <p>Direção de arte para agência ou marca.</p>
+          <div class="row"><span class="mono">Disponível</span><a class="btn" href="https://www.behance.net/rynajo" target="_blank" rel="noopener">Ver Behance</a></div>
+        </div>
+        <div class="stub"><i></i><span class="mono">RYN-02</span></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p class="big" aria-hidden="true">Ryan<br>Freitas</p>
+  <div class="mailrow">
+    <span id="mail">freitasryan2004@gmail.com</span>
+    <button class="copy-btn" id="copyMail" type="button">Copiar e-mail</button>
+  </div>
+  <div class="links">
+    <a href="https://www.behance.net/rynajo" target="_blank" rel="noopener">Behance ↗</a>
+    <a href="https://br.linkedin.com/in/rynajo" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://instagram.com/rynajo_" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Linktree ↗</a>
+    <span class="mono">© 2026 Ryan Freitas · São Paulo, Brasil</span>
+  </div>
+</footer>
+
+<div class="peek" id="peek"><img alt=""></div>
+<div class="cur" id="cur"></div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head"><span class="mono" id="dlgTags"></span><button class="x" id="dlgX">Fechar ✕</button></div>
+  <div class="dlg-body">
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgText"></p>
+    <a class="btn" id="dlgLink" href="#" target="_blank" rel="noopener">Ver no Behance ↗</a>
+    <div class="gal" id="dlgGal"></div>
+  </div>
+</dialog>
+
+<script>
+const BH="https://www.behance.net/gallery/";
+const P={
+  zipo:{t:"Z!PO",tags:"Branding / Embalagem",txt:"Identidade visual e embalagens da Z!PO, marca de snacks.",c:"#f2553f",fg:"#1a0d0a",cover:"img/p-zipo-1.mp4",poster:"img/p-zipo-1-poster.jpg",url:BH+"244583519/ZPO-Branding-Packaging",gal:["img/p-zipo-1.mp4","img/p-zipo-2.mp4","img/p-zipo-3.jpg","img/p-zipo-4.jpg","img/p-zipo-5.jpg"]},
+  pime:{t:"PIME",tags:"Identidade visual",txt:"Identidade visual da PIME, disciplina do Centro Universitário Belas Artes de São Paulo.",c:"#2f86d6",fg:"#fff",cover:"img/c-pime.webp",url:BH+"249984105/PIME-Identidade-Visual",gal:["img/pime-1.jpg","img/p-pime.png","img/pime-2.jpg","img/pime-3.jpg","img/pime-4.jpg","img/pime-5.jpg","img/pime-6.jpg","img/pime-7.jpg","img/pime-8.jpg","img/pime-9.jpg"]},
+  livro:{t:"Cadê Meu Livro",tags:"UI/UX · TCC Etec",txt:"Projeto de TCC na Etec. Biblioteca virtual com acervo, resenhas e comunidade de leitores.",c:"#e3d76c",cover:"img/u-livro.jpg",url:"https://www.figma.com/file/zeCWJleaw2OhYDkfonZV2W/TCC",lk:"Abrir no Figma ↗",gal:["img/u-livro.jpg"]},
+  etec:{t:"Agendamento Etec",tags:"UI/UX · Site",txt:"Site para agendamento na Etec.",c:"#f4f6f8",cover:"img/u-etec.jpg",url:"https://www.figma.com/file/nm0FYY2a86WWDpz5A8VWQN/agendamento",lk:"Abrir no Figma ↗",gal:["img/u-etec.jpg"]},
+  mc:{t:"App McDonald's",tags:"UI/UX · Redesign",txt:"Redesign do app do McDonald's.",c:"#ffc72c",cover:"img/u-mc.jpg",url:"https://www.figma.com/file/wDQ8R1eyVSJYLxZSuW6LMG/FIGMA-APP-MC",lk:"Abrir no Figma ↗",gal:["img/u-mc.jpg"]},
+  gol:{t:"Gol de Ofertas",tags:"Campanha / Motion",txt:"Campanha para Bradesco Vida e Previdência.",c:"#0d4d2a",fg:"#ecebe4",cover:"img/c-gol.webp",url:BH+"253891725/Gol-de-Ofertas-Campaign-Bradesco-Vida-e-Previdencia",gal:["img/p-gol.jpg"]},
+  movie:{t:"Movie Posters V.1",tags:"Poster",txt:"Coleção de posters de filmes.",c:"#1f0b0b",fg:"#ff6a5c",cover:"img/p-movie.mp4",poster:"img/p-movie-poster.jpg",url:BH+"245634823/MOVIE-POSTER-POSTERS-COLLECTION-V1",gal:["img/p-movie.mp4"]},
+  suor:{t:"30 Anos Suor e Cerveja",tags:"Estampa / Selo",txt:"Camiseta e selo comemorativo dos 30 anos do Suor e Cerveja Futsal, de Guarulhos.",c:"#ecebe4",fg:"#111110",cover:"img/c-suor.webp",url:BH+"244096797/30-Anos-Suor-e-Cerveja",gal:["img/p-suor.jpg"]},
+  fgv:{t:"10 Anos FGV Finance",tags:"Selo / Branding",txt:"Selo dos 10 anos da FGV Finance.",c:"#16233b",fg:"#dfe6f2",cover:"img/c-fgv.webp",url:BH+"239253651/10-Anos-FGV-FINANCE",gal:["img/c-fgv.webp"]},
+  spaten:{t:"Spaten",tags:"Poster / Ambev",txt:"Poster Cerveja Spaten, Ambev.",url:BH+"163520107/Poster-Cerveja-Spaten-Ambev",cover:"img/p-spaten.jpg",gal:["img/p-spaten.jpg"]},
+  coca:{t:"Coca-Cola",tags:"Poster",txt:"Poster Coca-Cola.",url:BH+"162378949/Poster-Coca-Cola",cover:"img/p-coca.jpg",gal:["img/p-coca.jpg"]},
+  sapo:{t:"Sapo Mágico",tags:"Manipulação de imagem",txt:"Treino de manipulação de imagem. O sapo foi gerado com IA e o resto montado à mão.",url:BH+"163010799/Poster-Sapo-Magico-Treinando-manipulacao-de-Imagem",cover:"img/p-sapo.jpg",gal:["img/p-sapo.jpg"]},
+  prev:{t:"Poster Prevenção",tags:"Poster / Estudo",txt:"Como eu faria um poster sobre prevenção para o Governo.",url:BH+"168701689/Como-eu-faria-um-poster-sobre-prevencao-para-o-Governo",cover:"img/c-prevencao.webp",gal:["img/p-prevencao.png"]},
+  textura:{t:"Textura 3D",tags:"Linguagem visual · 2023",txt:"Linguagem visual com textura 3D no Illustrator.",url:BH+"173100801/Linguagem-Visual-Textura-3D",cover:"img/c-textura.webp",gal:["img/p-textura.png"]},
+  logo:{t:"Logofolio",tags:"Logos · 2023",txt:"Logofolio 2023.",url:BH+"162197893/Logofolio-2023",cover:"img/c-logofolio.webp",gal:["img/p-logofolio.png"]}
+};
+const isVid=s=>s.endsWith(".mp4");
+const media=(s,poster)=>isVid(s)?`<video src="${s}" ${poster?`poster="${poster}"`:""} muted loop playsinline autoplay></video>`:`<img src="${s}" alt="" loading="lazy">`;
+
+/* panels */
+document.getElementById("panels").innerHTML=["zipo","pime","gol","movie","suor","fgv"].map(k=>{const p=P[k];return `
+<button class="panel" data-k="${k}" style="--c:${p.c};--t:${p.fg}">
+  <div class="media">${media(p.cover,p.poster)}</div>
+  <div class="copy">
+    <div class="top mono"><span>${p.tags}</span><span>Behance</span></div>
+    <h3>${p.t}</h3><p>${p.txt}</p>
+    <div class="bot"><span class="go">Ver projeto</span><span class="mono">${p.gal.length} ${p.gal.length>1?"peças":"peça"}</span></div>
+  </div>
+</button>`}).join("");
+const rots=["-3deg","2deg","-1.5deg"];
+document.getElementById("wall").innerHTML=["spaten","coca","sapo"].map((k,i)=>`
+<button class="poster" data-k="${k}" style="--r:${rots[i]}"><figure style="margin:0"><img src="${P[k].cover}" alt="Poster ${P[k].t}" loading="lazy"><figcaption><b>${P[k].t}</b><span class="mono">${P[k].tags}</span></figcaption></figure></button>`).join("");
+document.getElementById("minis").innerHTML=["prev","textura","logo"].map(k=>`
+<button class="mini" data-k="${k}"><img src="${P[k].cover}" alt="${P[k].t}" loading="lazy"><div><b>${P[k].t}</b><span class="mono">${P[k].tags}</span></div></button>`).join("");
+
+document.getElementById("uxGrid").innerHTML=["livro","etec","mc"].map(k=>`
+<button class="ux-card" data-k="${k}" style="--c:${P[k].c}"><div class="shot"><img src="${P[k].cover}" alt="${P[k].t}" loading="lazy"></div><div class="info"><b>${P[k].t}</b><span class="mono">${P[k].tags}</span></div></button>`).join("");
+
+copyMail.addEventListener("click",()=>{const t=mail.textContent;const ok=()=>{copyMail.textContent="Copiado";setTimeout(()=>copyMail.textContent="Copiar e-mail",1600)};
+  try{navigator.clipboard.writeText(t).then(ok,()=>{getSelection().selectAllChildren(mail)})}catch(e){getSelection().selectAllChildren(mail)}});
+
+/* dialog */
+const dlg=document.getElementById("dlg");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const p=P[b.dataset.k];
+  dlgTitle.textContent=p.t;dlgText.textContent=p.txt;dlgTags.textContent=p.tags;dlgLink.href=p.url;dlgLink.textContent=p.lk||"Ver no Behance ↗";
+  dlgGal.innerHTML=p.gal.map(s=>media(s)).join("");dlg.showModal();dlg.scrollTop=0;});
+dlgX.onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* hero slides */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S=[["img/p-zipo-2-poster.jpg","Z!PO"],["img/c-gol.webp","Gol de Ofertas"],["img/p-spaten.jpg","Spaten"],["img/p-movie-poster.jpg","Movie Posters"],["img/c-suor.webp","Suor e Cerveja"],["img/p-sapo.jpg","Sapo Mágico"],["img/p-coca.jpg","Coca-Cola"],["img/c-fgv.webp","FGV Finance"]];
+const sl=document.getElementById("slides");
+sl.innerHTML=S.map(([s],i)=>`<img src="${s}" alt="" ${i?'loading="lazy"':""} class="${i?"":"on"}">`).join("");
+let si=0;const imgs=sl.children;
+function go(n){imgs[si].classList.remove("on");si=(n+S.length)%S.length;imgs[si].classList.add("on");slideLabel.textContent=String(si+1).padStart(2,"0")+" / "+S[si][1].toUpperCase();}
+if(!reduce)setInterval(()=>go(si+1),2600);
+frame.addEventListener("click",e=>{if(!e.target.closest("a"))go(si+1)});
+
+/* parallax stickers */
+const st=[...document.querySelectorAll(".sticker")];
+frame.addEventListener("mousemove",e=>{if(reduce)return;const r=frame.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  st.forEach(s=>{const d=+s.dataset.depth;s.style.transform=`translate(${x*d}px,${y*d}px) rotate(calc(var(--r) + ${x*d/4}deg))`})});
+
+/* word hover preview */
+const peek=document.getElementById("peek"),pimg=peek.querySelector("img");
+document.querySelectorAll("#words li").forEach(li=>{
+  li.addEventListener("mouseenter",()=>{pimg.src=li.dataset.img;peek.classList.add("on")});
+  li.addEventListener("mouseleave",()=>peek.classList.remove("on"));
+});
+
+/* cursor */
+const cur=document.getElementById("cur");let mx=0,my=0;
+addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;peek.style.left=mx+"px";peek.style.top=my+"px";
+  const h=e.target.closest(".panel,.poster,.mini,.ux-card");cur.classList.toggle("big2",!!h);cur.textContent=h?"VER":"";});
+cur.style.left="0";cur.style.top="0";
+</script>
