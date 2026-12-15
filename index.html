@@ -32,6 +32,26 @@ button{font:inherit;color:inherit}
 .track{position:relative;height:230vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:var(--red);color:var(--paper)}
 .sheet{position:absolute;inset:0;background:var(--paper);color:var(--ink);transform-origin:50% 50%;will-change:transform;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+.sheet.rd{border-radius:18px}
+.sh{position:absolute;inset:0;border-radius:18px;box-shadow:0 40px 90px -30px rgba(26,15,11,.55);opacity:0;transform-origin:50% 50%;will-change:transform,opacity;pointer-events:none}
+.ic{width:1em;height:1em;flex:none;vertical-align:-.14em;overflow:visible}
+.lockbtn{display:inline-flex;align-items:center;gap:6px}
+.lockbtn .ic{width:15px;height:15px}
+.lockbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--paper)}
+.lockbadge{position:absolute;z-index:7;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translate(-50%,-8px);display:flex;align-items:center;gap:10px;background:var(--red);color:var(--paper);border-radius:99px;padding:8px 14px 8px 10px;box-shadow:0 10px 24px -10px rgba(26,15,11,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease);white-space:nowrap}
+.lockbadge .ic{width:18px;height:18px}
+.lockbadge b{font-size:13px}
+.lockbadge .lbt{display:flex;flex-direction:column;line-height:1.2}
+.lockbadge span{font-size:11px;opacity:.85}
+.lockbadge i{width:8px;height:8px;border-radius:50%;background:var(--paper);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.locked .lockbadge{opacity:1;transform:translate(-50%,0)}
+.locked .sheet{touch-action:none;box-shadow:inset 0 0 0 4px var(--red)}
+.locked .hint{opacity:0!important}
+html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
+.tip{position:absolute;z-index:8;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px);transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+.tip.on{opacity:1}
+.tip::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--ink)}
 .sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
 .sbar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gr) 0 var(--gl)}
 .logo{font-family:var(--d);font-size:24px;text-transform:uppercase;text-decoration:none;line-height:1;color:var(--red)}
@@ -41,7 +61,7 @@ button{font:inherit;color:inherit}
 .head{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-54%);width:94%;text-align:center;font-size:clamp(76px,15.5vw,270px);line-height:1;color:var(--ink);pointer-events:none}
 .head .ln{display:block}
 .head .in{display:inline-block;white-space:nowrap}
-.head .ch{display:inline-block;will-change:transform,opacity,filter}
+.head .ch{display:inline-block}
 .scopy{position:absolute;z-index:1;left:var(--gl);bottom:96px;width:min(290px,60vw);font-size:14px;line-height:1.4;pointer-events:none}
 .scopy p{margin:0 0 .6em}
 .scopy p+p{color:var(--soft)}
@@ -134,8 +154,8 @@ button{font:inherit;color:inherit}
 .card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:14px}
 .card .cap b{font-family:var(--d);font-weight:400;font-size:clamp(24px,2.3vw,34px);text-transform:uppercase;line-height:1}
 .card .cap span{color:var(--soft);text-align:right}
-.card .cap b::after{content:" →";color:var(--red);opacity:0;transition:opacity .2s}
-.card:hover .cap b::after{opacity:1}
+.card .cap b::after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h16M12.5 5.5 19 12l-6.5 6.5' fill='none' stroke='%23D94A22' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transition:opacity .2s,transform .25s var(--ease)}
+.card:hover .cap b::after{opacity:1;transform:translateX(4px)}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.three .ph{aspect-ratio:1400/1980}
 .grid.three.wide .ph{aspect-ratio:16/10}
@@ -210,15 +230,28 @@ dialog[open]{animation:slide .35s var(--ease)}
   .card .cap span{text-align:left}
   .about figure figcaption{right:10px}
 }
+@media (pointer:coarse){
+  .snav,.mini,.dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .mini{background:var(--paper)}
+  .dock{background:var(--paper)}
+}
+@media (max-width:600px){.lockbtn .t{display:none}}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7.5 11V7.8a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M7.5 11V7.8a4.5 4.5 0 0 1 8.7-1.6" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="currentColor"/></symbol>
+</svg>
 
 <section class="track" id="topo" aria-label="Abertura: uma folha em branco pra pichar">
   <div class="stage" id="stage">
+    <div class="sh" id="sh"></div>
     <div class="sheet" id="sheet">
       <div class="sbar">
         <a class="logo" href="#topo">Ryan Freitas</a>
@@ -237,6 +270,8 @@ dialog[open]{animation:slide .35s var(--ease)}
 
     <div class="fcap t"><span class="big">Ryan Freitas</span><span class="lab">Original desde 2004</span></div>
     <div class="fcap b"><span class="lab" id="stamp">Pichado por você</span><span class="big">Do conceito à arte final</span></div>
+    <div class="lockbadge" id="lockbadge" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><div class="lbt"><b>Tela travada pra pintar</b><span>Toque no cadeado pra soltar</span></div><i></i></div>
+    <div class="tip" id="tip">Trava a tela pra pintar sem rolar</div>
     <div class="hint lab" aria-hidden="true"><i></i>Rola a página</div>
 
     <div class="dock" role="toolbar" aria-label="Spray">
@@ -249,6 +284,7 @@ dialog[open]{animation:slide .35s var(--ease)}
         <button class="sw" type="button" role="radio" aria-checked="false" aria-label="Preto" title="Preto" style="--c:#1a0f0b" data-c="#1a0f0b"></button>
       </div>
       <span class="sep"></span>
+      <button class="dbtn lockbtn" type="button" id="lock" aria-pressed="false" title="Travar a tela pra pintar"><svg class="ic" aria-hidden="true"><use href="#i-unlock"/></svg><span class="t">Travar</span></button>
       <button class="dbtn" type="button" id="clear">Limpar</button>
       <button class="dbtn solid" type="button" id="save" hidden>Salvar arte</button>
     </div>
@@ -271,8 +307,8 @@ dialog[open]{animation:slide .35s var(--ease)}
           <span class="lab">TCC · Belas Artes · 2026</span>
           <p>Revista independente feita por e pra criativos brasileiros. Estrutura de design suíço com a linguagem da rua: papel amassado, spray e pixo. Fiz a marca, a revista, a campanha e o site.</p>
           <div class="ctas">
-            <a class="btn" href="https://rynajo.github.io/pitico/" target="_blank" rel="noopener">Visitar o site da Pitico ↗</a>
-            <a class="btn ghost" href="https://www.behance.net/gallery/259654857/PITICO-MAGAZINE-DESIGN" target="_blank" rel="noopener">Ver no Behance ↗</a>
+            <a class="btn" href="https://rynajo.github.io/pitico/" target="_blank" rel="noopener">Visitar o site da Pitico <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn ghost" href="https://www.behance.net/gallery/259654857/PITICO-MAGAZINE-DESIGN" target="_blank" rel="noopener">Ver no Behance <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
         </div>
       </div>
@@ -284,7 +320,7 @@ dialog[open]{animation:slide .35s var(--ease)}
         <figure><video data-src="img/pv-dividida.mp4" poster="img/pv-dividida.jpg" muted loop playsinline preload="none" aria-label="Elementos da marca"></video><figcaption class="lab">Elementos</figcaption></figure>
         <figure class="w"><video data-src="img/pv-paleta.mp4" poster="img/pv-paleta.jpg" muted loop playsinline preload="none" aria-label="Paleta de cores"></video><figcaption class="lab">Paleta</figcaption></figure>
         <figure><video data-src="img/pv-rua2.mp4" poster="img/pv-rua2.jpg" muted loop playsinline preload="none" aria-label="Logo sobre oliva"></video><figcaption class="lab">Marca</figcaption></figure>
-        <a class="go" href="https://rynajo.github.io/pitico/" target="_blank" rel="noopener"><span class="lab">rynajo.github.io/pitico</span><b>Ler a revista no site <i>↗</i></b></a>
+        <a class="go" href="https://rynajo.github.io/pitico/" target="_blank" rel="noopener"><span class="lab">rynajo.github.io/pitico</span><b>Ler a revista no site <i><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></i></b></a>
       </div>
       <div class="mag">
         <h3 class="D">A revista<small>Edição 01 · São Paulo, 2026</small></h3>
@@ -330,14 +366,14 @@ dialog[open]{animation:slide .35s var(--ease)}
     <div class="mailrow">
       <span id="mail">freitasryan2004@gmail.com</span>
       <button class="btn" id="copyMail" type="button">Copiar e-mail</button>
-      <a class="btn ghost" href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Freelance ou tempo integral ↗</a>
+      <a class="btn ghost" href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Freelance ou tempo integral <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
     <div class="foot">
       <nav aria-label="Redes">
-        <a href="https://www.behance.net/rynajo" target="_blank" rel="noopener">Behance ↗</a>
-        <a href="https://br.linkedin.com/in/rynajo" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://instagram.com/rynajo_" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Linktree ↗</a>
+        <a href="https://www.behance.net/rynajo" target="_blank" rel="noopener">Behance <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a href="https://br.linkedin.com/in/rynajo" target="_blank" rel="noopener">LinkedIn <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a href="https://instagram.com/rynajo_" target="_blank" rel="noopener">Instagram <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Linktree <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
       </nav>
       <span class="lab">© 2026 Ryan Freitas · São Paulo</span>
     </div>
@@ -345,7 +381,7 @@ dialog[open]{animation:slide .35s var(--ease)}
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dh"><span class="lab" id="dlgTags"></span><button class="btn" id="dlgX" type="button">Fechar ✕</button></div>
+  <div class="dh"><span class="lab" id="dlgTags"></span><button class="btn" id="dlgX" type="button">Fechar <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="db">
     <h3 class="D" id="dlgTitle"></h3>
     <p id="dlgText"></p>
@@ -360,7 +396,7 @@ const pad=n=>String(n).padStart(2,"0");
 const REV=Array.from({length:22},(_,i)=>`img/pit-r${pad(i+1)}.webp`);
 const BB=Array.from({length:22},(_,i)=>`img/pit-b${pad(i+1)}.webp`);
 const PIT_TXT="TCC no Centro Universitário Belas Artes de São Paulo (2026). Revista independente feita por e pra criativos brasileiros que estão começando. Direção criativa e editorial, identidade visual, revista impressa, campanha e site.";
-const PIT_LINKS=[["Ver no Behance ↗",BH+"259654857/PITICO-MAGAZINE-DESIGN"],["Site da revista ↗","https://rynajo.github.io/pitico/"]];
+const PIT_LINKS=[["Ver no Behance",BH+"259654857/PITICO-MAGAZINE-DESIGN"],["Site da revista","https://rynajo.github.io/pitico/"]];
 const P={
   pitRev:{t:"Pitico · Revista",tags:"TCC · Editorial",txt:PIT_TXT,links:PIT_LINKS,gal:REV,two:1},
   zipo:{t:"Z!PO",tags:"Branding / Embalagem",txt:"Identidade visual e embalagens da Z!PO, marca de snacks.",cover:"img/p-zipo-1.mp4",poster:"img/p-zipo-1-poster.jpg",url:BH+"244583519/ZPO-Branding-Packaging",gal:["img/p-zipo-1.mp4","img/p-zipo-2.mp4","img/p-zipo-3.jpg","img/p-zipo-4.jpg","img/p-zipo-5.jpg"]},
@@ -375,9 +411,9 @@ const P={
   prev:{t:"Poster Prevenção",tags:"Poster / Estudo",txt:"Como eu faria um poster sobre prevenção para o Governo.",url:BH+"168701689/Como-eu-faria-um-poster-sobre-prevencao-para-o-Governo",cover:"img/p-prevencao.png",gal:["img/p-prevencao.png"]},
   textura:{t:"Textura 3D",tags:"Linguagem visual · 2023",txt:"Linguagem visual com textura 3D no Illustrator.",url:BH+"173100801/Linguagem-Visual-Textura-3D",cover:"img/p-textura.png",gal:["img/p-textura.png"]},
   logo:{t:"Logofolio",tags:"Logos · 2023",txt:"Logofolio 2023.",url:BH+"162197893/Logofolio-2023",cover:"img/p-logofolio.png",gal:["img/p-logofolio.png"]},
-  livro:{t:"Cadê Meu Livro",tags:"UI/UX · TCC Etec",txt:"Projeto de TCC na Etec. Biblioteca virtual com acervo, resenhas e comunidade de leitores.",cover:"img/u-livro.jpg",url:"https://www.figma.com/file/zeCWJleaw2OhYDkfonZV2W/TCC",lk:"Abrir no Figma ↗",gal:["img/u-livro.jpg"]},
-  etec:{t:"Agendamento Etec",tags:"UI/UX · Site",txt:"Site para agendamento na Etec.",cover:"img/u-etec.jpg",url:"https://www.figma.com/file/nm0FYY2a86WWDpz5A8VWQN/agendamento",lk:"Abrir no Figma ↗",gal:["img/u-etec.jpg"]},
-  mc:{t:"App McDonald's",tags:"UI/UX · Redesign",txt:"Redesign do app do McDonald's.",cover:"img/u-mc.jpg",url:"https://www.figma.com/file/wDQ8R1eyVSJYLxZSuW6LMG/FIGMA-APP-MC",lk:"Abrir no Figma ↗",gal:["img/u-mc.jpg"]}
+  livro:{t:"Cadê Meu Livro",tags:"UI/UX · TCC Etec",txt:"Projeto de TCC na Etec. Biblioteca virtual com acervo, resenhas e comunidade de leitores.",cover:"img/u-livro.jpg",url:"https://www.figma.com/file/zeCWJleaw2OhYDkfonZV2W/TCC",lk:"Abrir no Figma",gal:["img/u-livro.jpg"]},
+  etec:{t:"Agendamento Etec",tags:"UI/UX · Site",txt:"Site para agendamento na Etec.",cover:"img/u-etec.jpg",url:"https://www.figma.com/file/nm0FYY2a86WWDpz5A8VWQN/agendamento",lk:"Abrir no Figma",gal:["img/u-etec.jpg"]},
+  mc:{t:"App McDonald's",tags:"UI/UX · Redesign",txt:"Redesign do app do McDonald's.",cover:"img/u-mc.jpg",url:"https://www.figma.com/file/wDQ8R1eyVSJYLxZSuW6LMG/FIGMA-APP-MC",lk:"Abrir no Figma",gal:["img/u-mc.jpg"]}
 };
 const isVid=s=>s.endsWith(".mp4");
 const media=(s,poster,auto)=>isVid(s)?`<video src="${s}" ${poster?`poster="${poster}"`:""} muted loop playsinline ${auto?"autoplay":"controls"}></video>`:`<img src="${s}" alt="" loading="lazy">`;
@@ -397,8 +433,8 @@ copyMail.addEventListener("click",()=>{const ok=()=>{copyMail.textContent="Copia
 const dlg=document.getElementById("dlg");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const p=P[b.dataset.k];
   dlgTitle.textContent=p.t;dlgText.textContent=p.txt;dlgTags.textContent=p.tags;
-  const links=p.links||[[p.lk||"Ver no Behance ↗",p.url]];
-  dlgCta.innerHTML=links.map(([l,u],i)=>`<a class="btn ${i?"ghost":""}" href="${u}" target="_blank" rel="noopener">${l}</a>`).join("");
+  const links=p.links||[[p.lk||"Ver no Behance",p.url]];
+  dlgCta.innerHTML=links.map(([l,u],i)=>`<a class="btn ${i?"ghost":""}" href="${u}" target="_blank" rel="noopener">${l} <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>`).join("");
   dlgGal.className="gal"+(p.two?" two":"");
   dlgGal.innerHTML=p.gal.map(s=>media(s,null,1)).join("");dlg.showModal();dlg.scrollTop=0;
   const i=+b.dataset.i;if(i>0&&dlgGal.children[i])requestAnimationFrame(()=>dlgGal.children[i].scrollIntoView({block:"center"}));});
@@ -416,8 +452,8 @@ document.getElementById("stamp").textContent=stampTxt;
 const sheet=document.getElementById("sheet"),cv=document.getElementById("paint"),ctx=cv.getContext("2d");
 let W=1,H=1,DPR=1,color="#D94A22";
 function size(){
-  const w=sheet.offsetWidth,h=sheet.offsetHeight,d=Math.min(devicePixelRatio||1,2);
-  if(w===W&&h===H&&d===DPR)return;
+  const w=sheet.offsetWidth,h=sheet.offsetHeight,d=Math.min(devicePixelRatio||1,coarse?1.5:2);
+  if(w===W&&Math.abs(h-H)<140&&d===DPR&&cv.width>2)return;
   let old=null;if(cv.width>2){old=document.createElement("canvas");old.width=cv.width;old.height=cv.height;old.getContext("2d").drawImage(cv,0,0)}
   W=w;H=h;DPR=d;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
   ctx.setTransform(d,0,0,d,0,0);
@@ -442,7 +478,7 @@ function splat(x,y,r,amt,c){
 }
 /* escorridos */
 const drips=[];
-function drip(x,y,c,w){if(drips.length<60)drips.push({x:x+g()*2,y,len:0,max:30+Math.random()*120,v:1.6+Math.random()*1.4,w:w||1.6+Math.random()*1.6,c:c||color})}
+function drip(x,y,c,w){setTimeout(wake);if(drips.length<60)drips.push({x:x+g()*2,y,len:0,max:30+Math.random()*120,v:1.6+Math.random()*1.4,w:w||1.6+Math.random()*1.6,c:c||color})}
 function runDrips(){
   for(let i=drips.length-1;i>=0;i--){const d=drips[i];
     const step=d.v;d.v*=.982;ctx.fillStyle=d.c;ctx.globalAlpha=.9;
@@ -494,22 +530,25 @@ function stroke(x,y,r,amt){
   last=[x,y];
 }
 sheet.addEventListener("pointermove",e=>{if(e.target.closest("a,button"))return;const[x,y]=toXY(e);
-  if(down){stroke(x,y,16,1.1);hold=[x,y];holdT=performance.now()}else if(!coarse)stroke(x,y,9,.45)});
-sheet.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;down=true;const[x,y]=toXY(e);last=[x,y];splat(x,y,20,1.6);hold=[x,y];holdT=performance.now()});
+  if(down){stroke(x,y,16,1.1);hold=[x,y];holdT=performance.now();wake()}else if(!coarse)stroke(x,y,9,.45)});
+sheet.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;down=true;const[x,y]=toXY(e);last=[x,y];splat(x,y,20,1.6);hold=[x,y];holdT=performance.now();wake()});
 addEventListener("pointerup",()=>{down=false;hold=null});
 const leave=()=>{down=false;hold=null;last=null};
-sheet.addEventListener("pointercancel",leave);sheet.addEventListener("pointerleave",leave);
+let tipShown=false;
+sheet.addEventListener("pointercancel",()=>{leave();if(coarse&&!tipShown&&!locked){tipShown=true;const t=document.getElementById("tip");t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3200)}});sheet.addEventListener("pointerleave",leave);
 
 let lastDrip=0;
+let running=false;
+function wake(){if(!running){running=true;requestAnimationFrame(frame)}}
 function frame(t){
   if(queue.length){let n=reduce?queue.length:34;while(n--&&queue.length){const q=queue.shift();if(q[0]==="drip")drip(q[1],q[2],q[3],q[4]);else splat(...q)}}
   if(hold&&down){splat(hold[0],hold[1],18,.7);if(t-holdT>320&&t-lastDrip>260){drip(hold[0],hold[1]+8);lastDrip=t}}
   if(drips.length)runDrips();
-  requestAnimationFrame(frame);
+  if(queue.length||drips.length||(hold&&down))requestAnimationFrame(frame);else running=false;
 }
 size();
 new ResizeObserver(size).observe(sheet);
-const startTag=()=>{planTag();requestAnimationFrame(frame)};
+const startTag=()=>{planTag();wake()};
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(startTag,reduce?0:500));else setTimeout(startTag,500);
 
 document.querySelectorAll(".sw").forEach(b=>b.addEventListener("click",()=>{color=b.dataset.c;document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-checked",x===b))}));
@@ -546,6 +585,8 @@ const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
 vids.forEach(v=>vio.observe(v));
 
 /* frases que trocam */
+const BL0=coarse?"none":"blur(0)",BL1=coarse?"none":"blur(8px)";
+let heroP=0;
 const FR=[["Diretor","de arte"],["Designer","gráfico"],["Designer","editorial"],["Motion","designer"],["UI/UX","designer"]];
 const head=document.querySelector(".head"),ins=[...head.querySelectorAll(".in")];
 let fi=0,busy=false;
@@ -557,37 +598,62 @@ async function nextPhrase(){
   fi=(fi+1)%FR.length;
   const outs=[];
   ins.forEach((x,li)=>[...x.children].forEach((c,i)=>outs.push(c.animate(
-    [{opacity:1,transform:"translateY(0) rotate(0)",filter:"blur(0)"},{opacity:0,transform:`translateY(-28%) rotate(${(Math.random()-.5)*8}deg)`,filter:"blur(8px)"}],
+    [{opacity:1,transform:"translateY(0) rotate(0)",filter:BL0},{opacity:0,transform:`translateY(-28%) rotate(${(Math.random()-.5)*8}deg)`,filter:BL1}],
     {duration:380,delay:li*90+i*24,easing:"cubic-bezier(.55,0,.8,.2)",fill:"forwards"}).finished)));
   await Promise.all(outs);
   ins.forEach((x,i)=>split(x,FR[fi][i]));fitHead();
   const inn=[];
   ins.forEach((x,li)=>[...x.children].forEach((c,i)=>inn.push(c.animate(
-    [{opacity:0,transform:`translateY(32%) rotate(${(Math.random()-.5)*10}deg)`,filter:"blur(10px)"},{opacity:1,transform:"translateY(0) rotate(0)",filter:"blur(0)"}],
+    [{opacity:0,transform:`translateY(32%) rotate(${(Math.random()-.5)*10}deg)`,filter:BL1},{opacity:1,transform:"translateY(0) rotate(0)",filter:BL0}],
     {duration:720,delay:li*110+i*32,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"}).finished)));
   await Promise.all(inn);busy=false;
 }
 addEventListener("resize",fitHead);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
-if(!reduce)setInterval(()=>{if(!document.hidden)nextPhrase()},3800);
+if(!reduce)setInterval(()=>{if(!document.hidden&&heroP<.35)nextPhrase()},3800);
 /* ===== rolagem: a folha vira pôster na moldura ===== */
 const track=document.getElementById("topo"),caps=[...document.querySelectorAll(".fcap")],hint=document.querySelector(".hint");
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sh=document.getElementById("sh");let ticking=false,lastQ=-1,lastC=-1;
 function onScroll(){
+  ticking=false;
   const vh=innerHeight,r=track.getBoundingClientRect(),span=track.offsetHeight-vh;
-  const p=clamp(-r.top/span,0,1);
+  const p=clamp(-r.top/span,0,1);heroP=p;
+  if(r.bottom<0)return;
   const w=innerWidth,target=Math.max(.5,Math.min(w<700?.84:.78,(vh-(w<700?170:150))/vh));
   const q=reduce?(p>.5?1:0):ease(clamp((p-.08)/.62,0,1));
-  const s=1-(1-target)*q;
-  sheet.style.transform=`scale(${s}) rotate(${-1.6*q}deg)`;
-  sheet.style.borderRadius=(14*q/s)+"px";
-  sheet.style.boxShadow=q?`0 40px 90px -30px rgba(26,15,11,${.45*q})`:"none";
+  if(Math.abs(q-lastQ)>.001){
+    const s=1-(1-target)*q,tf=`scale(${s}) rotate(${-1.6*q}deg)`;
+    sheet.style.transform=tf;sh.style.transform=tf;sh.style.opacity=q;
+    sheet.classList.toggle("rd",q>.02);lastQ=q;
+  }
   const c=reduce?(p>.5?1:0):clamp((p-.45)/.3,0,1);
-  caps.forEach(x=>x.style.opacity=c);
+  if(c!==lastC){caps.forEach(x=>x.style.opacity=c);lastC=c}
   hint.style.opacity=1-clamp(p/.08,0,1);
 }
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}};
+addEventListener("scroll",req,{passive:true});addEventListener("resize",()=>{lastQ=-1;req()});onScroll();
+
+/* travar a tela pra pintar */
+let locked=false;
+const lockBtn=document.getElementById("lock"),stageEl=document.getElementById("stage");
+const noMove=e=>{if(locked)e.preventDefault()};
+function setLock(v){
+  locked=v;
+  if(v&&scrollY>2)scrollTo(0,0);
+  document.documentElement.classList.toggle("lockscroll",v);
+  stageEl.classList.toggle("locked",v);
+  lockBtn.setAttribute("aria-pressed",v);
+  lockBtn.title=v?"Destravar a tela":"Travar a tela pra pintar";
+  lockBtn.querySelector("use").setAttribute("href",v?"#i-lock":"#i-unlock");
+  lockBtn.querySelector(".t").textContent=v?"Destravar":"Travar";
+  document.getElementById("tip").classList.remove("on");
+}
+lockBtn.addEventListener("click",()=>setLock(!locked));
+document.addEventListener("touchmove",noMove,{passive:false});
+addEventListener("wheel",noMove,{passive:false});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&locked)setLock(false)});
 
 const mini=document.getElementById("mini");
 new IntersectionObserver(([e])=>mini.classList.toggle("on",!e.isIntersecting),{rootMargin:"0px 0px -100% 0px"}).observe(track);
