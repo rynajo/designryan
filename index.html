@@ -52,7 +52,19 @@ html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 .tip{position:absolute;z-index:8;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px);transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
 .tip.on{opacity:1}
 .tip::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.nudge{position:absolute;z-index:9;left:50%;top:50%;width:min(380px,calc(100% - 40px));background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:22px 22px 18px;box-shadow:8px 8px 0 var(--red);transform:translate(-50%,-50%) rotate(-2deg) scale(.9);opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.nudge.on{opacity:1;transform:translate(-50%,-50%) rotate(-2deg) scale(1);pointer-events:auto}
+.nudge h3{font-family:var(--d);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4vw,46px);line-height:.95;margin:0 0 10px;padding-right:28px;color:var(--red)}
+.nudge p{margin:0 0 16px;font-size:15px;line-height:1.4}
+.nudge .row{display:flex;flex-wrap:wrap;gap:8px}
+.nudge .btn{min-height:40px;padding:9px 15px 8px;font-size:13px}
+.nudge .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.nudge .x:hover{background:rgba(26,15,11,.08)}
+.nudge .x .ic{width:16px;height:16px}
+.nudge .tape{position:absolute;top:-12px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(245,217,74,.9);transform:rotate(3deg)}
 .sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+#tag{transition:opacity .9s ease,transform .9s var(--ease)}
+#tag.out{opacity:0;transform:translateY(10px) scale(.985)}
 .sbar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gr) 0 var(--gl)}
 .logo{font-family:var(--d);font-size:24px;text-transform:uppercase;text-decoration:none;line-height:1;color:var(--red)}
 .snav{display:flex;gap:4px;background:rgba(253,249,247,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:4px}
@@ -260,6 +272,7 @@ dialog[open]{animation:slide .35s var(--ease)}
         </nav>
       </div>
       <h1 class="D head" aria-label="Ryan Freitas, diretor de arte"><span class="ln" aria-hidden="true"><span class="in">Diretor</span></span><span class="ln" aria-hidden="true"><span class="in">de arte</span></span></h1>
+      <canvas id="tag" aria-hidden="true"></canvas>
       <canvas id="paint" aria-hidden="true"></canvas>
       <div class="scopy">
         <p>Branding, editorial, embalagem e campanha. São Paulo.</p>
@@ -271,6 +284,17 @@ dialog[open]{animation:slide .35s var(--ease)}
     <div class="fcap t"><span class="big">Ryan Freitas</span><span class="lab">Original desde 2004</span></div>
     <div class="fcap b"><span class="lab" id="stamp">Pichado por você</span><span class="big">Do conceito à arte final</span></div>
     <div class="lockbadge" id="lockbadge" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><div class="lbt"><b>Tela travada pra pintar</b><span>Toque no cadeado pra soltar</span></div><i></i></div>
+    <div class="nudge" id="nudge" role="dialog" aria-labelledby="nudgeT" aria-hidden="true">
+      <span class="tape" aria-hidden="true"></span>
+      <button class="x" type="button" id="nudgeX" aria-label="Fechar e continuar pintando"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h3 id="nudgeT">Ei, esqueceu de mim? :D</h3>
+      <p id="nudgeP">Olha, eu adoro arte de graça, mas isso aqui é meu portfólio, não o muro do vizinho. Pinta à vontade… e depois me contrata, combinado? :)</p>
+      <div class="row">
+        <a class="btn" href="#contato" data-nudge="go" id="nudgeA">Tá bom, vou te chamar</a>
+        <a class="btn ghost" href="#trabalhos" data-nudge="go">Ver trabalhos</a>
+        <button class="btn ghost" type="button" data-nudge="close" id="nudgeC">Só mais um rabisco</button>
+      </div>
+    </div>
     <div class="tip" id="tip">Trava a tela pra pintar sem rolar</div>
     <div class="hint lab" aria-hidden="true"><i></i>Rola a página</div>
 
@@ -449,43 +473,42 @@ const now=new Date();
 const stampTxt=`Pichado por você · ${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()} — ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 document.getElementById("stamp").textContent=stampTxt;
 
-const sheet=document.getElementById("sheet"),cv=document.getElementById("paint"),ctx=cv.getContext("2d");
+const sheet=document.getElementById("sheet"),cv=document.getElementById("paint"),ctx=cv.getContext("2d"),tcv=document.getElementById("tag"),tctx=tcv.getContext("2d");
 let W=1,H=1,DPR=1,color="#D94A22";
 function size(){
   const w=sheet.offsetWidth,h=sheet.offsetHeight,d=Math.min(devicePixelRatio||1,coarse?1.5:2);
   if(w===W&&Math.abs(h-H)<140&&d===DPR&&cv.width>2)return;
-  let old=null;if(cv.width>2){old=document.createElement("canvas");old.width=cv.width;old.height=cv.height;old.getContext("2d").drawImage(cv,0,0)}
-  W=w;H=h;DPR=d;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
-  ctx.setTransform(d,0,0,d,0,0);
-  if(old)ctx.drawImage(old,0,0,old.width/DPR*(1),old.height/DPR*(1));
+  const olds=[cv,tcv].map(c=>{if(c.width<=2)return null;const o=document.createElement("canvas");o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,0);return o});
+  const oD=DPR;W=w;H=h;DPR=d;
+  [[cv,ctx],[tcv,tctx]].forEach(([c,k],i)=>{c.width=Math.round(w*d);c.height=Math.round(h*d);k.setTransform(d,0,0,d,0,0);if(olds[i])k.drawImage(olds[i],0,0,olds[i].width/oD,olds[i].height/oD)});
 }
 const g=()=>(Math.random()+Math.random()+Math.random()-1.5)/1.5;
-function splat(x,y,r,amt,c){
-  ctx.fillStyle=c||color;
+function splat(x,y,r,amt,c,k){
+  k=k||ctx;k.fillStyle=c||color;
   const n=Math.max(6,Math.round(amt*r*r*.55));
   for(let i=0;i<n;i++){
     const a=Math.random()*6.283,rr=Math.abs(g())*r;
     const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;
     const s=Math.random()<.92?.7+Math.random()*1.1:1.8+Math.random()*1.6;
-    ctx.globalAlpha=.3+Math.random()*.65;ctx.fillRect(px,py,s,s);
+    k.globalAlpha=.3+Math.random()*.65;k.fillRect(px,py,s,s);
   }
   const m=Math.round(amt*r*1.2);
   for(let i=0;i<m;i++){
     const a=Math.random()*6.283,rr=r*(1+Math.random()*1.6);
-    ctx.globalAlpha=.12+Math.random()*.25;ctx.fillRect(x+Math.cos(a)*rr,y+Math.sin(a)*rr,1,1);
+    k.globalAlpha=.12+Math.random()*.25;k.fillRect(x+Math.cos(a)*rr,y+Math.sin(a)*rr,1,1);
   }
-  ctx.globalAlpha=1;
+  k.globalAlpha=1;
 }
 /* escorridos */
 const drips=[];
-function drip(x,y,c,w){setTimeout(wake);if(drips.length<60)drips.push({x:x+g()*2,y,len:0,max:30+Math.random()*120,v:1.6+Math.random()*1.4,w:w||1.6+Math.random()*1.6,c:c||color})}
+function drip(x,y,c,w,k){setTimeout(wake);if(drips.length<60)drips.push({x:x+g()*2,y,len:0,max:30+Math.random()*120,v:1.6+Math.random()*1.4,w:w||1.6+Math.random()*1.6,c:c||color,k:k||ctx})}
 function runDrips(){
-  for(let i=drips.length-1;i>=0;i--){const d=drips[i];
-    const step=d.v;d.v*=.982;ctx.fillStyle=d.c;ctx.globalAlpha=.9;
-    ctx.fillRect(d.x-d.w/2,d.y+d.len,d.w,step+.5);d.len+=step;
-    if(d.len>=d.max||d.v<.15){ctx.beginPath();ctx.arc(d.x,d.y+d.len,d.w*.85,0,6.283);ctx.fill();drips.splice(i,1)}
+  for(let i=drips.length-1;i>=0;i--){const d=drips[i],k=d.k;
+    const step=d.v;d.v*=.982;k.fillStyle=d.c;k.globalAlpha=.9;
+    k.fillRect(d.x-d.w/2,d.y+d.len,d.w,step+.5);d.len+=step;
+    if(d.len>=d.max||d.v<.15){k.beginPath();k.arc(d.x,d.y+d.len,d.w*.85,0,6.283);k.fill();k.globalAlpha=1;drips.splice(i,1)}
+    k.globalAlpha=1;
   }
-  ctx.globalAlpha=1;
 }
 
 /* pixo "ryan" automático */
@@ -495,15 +518,17 @@ const L={
   a:[[[0,2.2],[.46,0],[.92,2.2]],[[.12,1.45],[.84,1.32]]],
   n:[[[0,2.2],[.04,0],[.86,2.2],[.92,-.05]]]
 };
+const TAGC=["#D94A22","#819D3A","#F5D94A","#A8C8E5","#C1AEDB"];
+let tagCols=["#D94A22","#819D3A","#F5D94A","#A8C8E5","#C1AEDB"];
 function tagPaths(){
   const u=W<700?Math.min(H*.1,W*.15):Math.min(H*.16,W*.085),sk=.18;
   const ox=W<700?W*.5-2.75*u:W*.5-2.5*u+W*.08,oy=H*.5-1.0*u;
   const ang=-.12,cx=W*.5,cy=H*.5,cs=Math.cos(ang),sn=Math.sin(ang);
   const tf=(x,y)=>{let X=ox+(x+(2.2-y)*sk)*u,Y=oy+y*u;X-=cx;Y-=cy;return[cx+X*cs-Y*sn,cy+X*sn+Y*cs]};
   const strokes=[];let off=0;
-  const cols={r:"#D94A22",y:"#819D3A",a:"#F5D94A",n:"#A8C8E5"};
+  const cols={r:tagCols[0],y:tagCols[1],a:tagCols[2],n:tagCols[3]};
   for(const ch of "ryan"){for(const s of L[ch])strokes.push({p:s.map(([x,y])=>tf(x+off,y)),c:cols[ch]});off+=1.22}
-  strokes.push({p:[[-.25,2.62],[1.6,2.48],[1.45,2.7],[3.2,2.5],[3.05,2.74],[4.9,2.45]].map(([x,y])=>tf(x,y)),c:"#C1AEDB"});
+  strokes.push({p:[[-.25,2.62],[1.6,2.48],[1.45,2.7],[3.2,2.5],[3.05,2.74],[4.9,2.45]].map(([x,y])=>tf(x,y)),c:tagCols[4]});
   return {strokes,u};
 }
 const queue=[];
@@ -513,10 +538,10 @@ function planTag(){
   for(const {p:s,c} of strokes){
     for(const [dx,rr,am,col] of [[sh,r*.75,1.3,"#1a0f0b"],[0,r,1.6,c]]){
       for(let i=1;i<s.length;i++){const[a,b]=[s[i-1],s[i]];const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(d/step);
-        for(let k=0;k<=n;k++)queue.push([a[0]+(b[0]-a[0])*k/n+dx,a[1]+(b[1]-a[1])*k/n+dx,rr,am,col]);}
+        for(let k=0;k<=n;k++)queue.push([a[0]+(b[0]-a[0])*k/n+dx,a[1]+(b[1]-a[1])*k/n+dx,rr,am,col,tctx]);}
     }
-    const end=s[s.length-1];queue.push(["drip",end[0],end[1],c,r*.38]);
-    if(Math.random()<.6){const m=s[Math.floor(s.length/2)];queue.push(["drip",m[0],m[1],c,r*.3])}
+    const end=s[s.length-1];queue.push(["drip",end[0],end[1],c,r*.38,tctx]);
+    if(Math.random()<.6){const m=s[Math.floor(s.length/2)];queue.push(["drip",m[0],m[1],c,r*.3,tctx])}
   }
 }
 /* ponteiro */
@@ -529,9 +554,9 @@ function stroke(x,y,r,amt){
   else splat(x,y,r,amt);
   last=[x,y];
 }
-sheet.addEventListener("pointermove",e=>{if(e.target.closest("a,button"))return;const[x,y]=toXY(e);
+sheet.addEventListener("pointermove",e=>{if(e.target.closest("a,button,.nudge"))return;countPaint(down?1:.35);const[x,y]=toXY(e);
   if(down){stroke(x,y,16,1.1);hold=[x,y];holdT=performance.now();wake()}else if(!coarse)stroke(x,y,9,.45)});
-sheet.addEventListener("pointerdown",e=>{if(e.target.closest("a,button"))return;down=true;const[x,y]=toXY(e);last=[x,y];splat(x,y,20,1.6);hold=[x,y];holdT=performance.now();wake()});
+sheet.addEventListener("pointerdown",e=>{if(e.target.closest("a,button,.nudge"))return;down=true;const[x,y]=toXY(e);last=[x,y];splat(x,y,20,1.6);hold=[x,y];holdT=performance.now();wake()});
 addEventListener("pointerup",()=>{down=false;hold=null});
 const leave=()=>{down=false;hold=null;last=null};
 let tipShown=false;
@@ -541,18 +566,33 @@ let lastDrip=0;
 let running=false;
 function wake(){if(!running){running=true;requestAnimationFrame(frame)}}
 function frame(t){
-  if(queue.length){let n=reduce?queue.length:34;while(n--&&queue.length){const q=queue.shift();if(q[0]==="drip")drip(q[1],q[2],q[3],q[4]);else splat(...q)}}
+  if(queue.length){let n=reduce?queue.length:34;while(n--&&queue.length){const q=queue.shift();if(q[0]==="drip")drip(q[1],q[2],q[3],q[4],q[5]);else splat(...q)}}
   if(hold&&down){splat(hold[0],hold[1],18,.7);if(t-holdT>320&&t-lastDrip>260){drip(hold[0],hold[1]+8);lastDrip=t}}
   if(drips.length)runDrips();
   if(queue.length||drips.length||(hold&&down))requestAnimationFrame(frame);else running=false;
 }
 size();
 new ResizeObserver(size).observe(sheet);
-const startTag=()=>{planTag();wake()};
+/* o nome some e volta com outras cores */
+let tagTimer=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function scheduleTag(ms){clearTimeout(tagTimer);if(!reduce)tagTimer=setTimeout(cycleTag,ms)}
+function cycleTag(){
+  if(document.hidden||heroP>.35){scheduleTag(1500);return}
+  tcv.classList.add("out");
+  setTimeout(()=>{
+    for(let i=queue.length-1;i>=0;i--)if(queue[i][queue[i].length-1]===tctx)queue.splice(i,1);
+    for(let i=drips.length-1;i>=0;i--)if(drips[i].k===tctx)drips.splice(i,1);
+    tctx.clearRect(0,0,W,H);tcv.classList.remove("out");
+    let n;do{n=shuffle(TAGC)}while(n[0]===tagCols[0]);tagCols=n;
+    startTag();
+  },950);
+}
+const startTag=()=>{planTag();wake();scheduleTag(Math.round(queue.length/34*16.7)+6500)};
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(startTag,reduce?0:500));else setTimeout(startTag,500);
 
 document.querySelectorAll(".sw").forEach(b=>b.addEventListener("click",()=>{color=b.dataset.c;document.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-checked",x===b))}));
-document.getElementById("clear").onclick=()=>{queue.length=0;drips.length=0;ctx.clearRect(0,0,W,H)};
+document.getElementById("clear").onclick=()=>{queue.length=0;drips.length=0;ctx.clearRect(0,0,W,H);tctx.clearRect(0,0,W,H);scheduleTag(1200)};
 let DL=null;
 (async()=>{try{if(window.claude&&claude.use){DL=await claude.use("downloads");if(DL)document.getElementById("save").hidden=false}}catch(e){}})();
 document.getElementById("save").onclick=async()=>{
@@ -566,7 +606,7 @@ document.getElementById("save").onclick=async()=>{
     const top=(hr.top-sr.top)*k;
     const [l1,l2]=[...hd.querySelectorAll(".in")].map(x=>x.textContent.toUpperCase());
     c.fillText(l1,W/2,top+fs*.82);c.fillText(l2,W/2,top+fs*.82+fs);
-    c.setTransform(1,0,0,1,0,0);c.drawImage(cv,0,0);c.scale(DPR,DPR);
+    c.setTransform(1,0,0,1,0,0);c.drawImage(tcv,0,0);c.drawImage(cv,0,0);c.scale(DPR,DPR);
     c.textAlign="left";c.fillStyle="#D94A22";c.font="28px Anton, Impact, sans-serif";c.fillText("RYAN FREITAS",28,52);
     c.textAlign="right";c.fillStyle="#1a0f0b";c.font="bold 13px Helvetica, Arial, sans-serif";c.fillText("ORIGINAL DESDE 2004",W-28,H-28);
     c.textAlign="left";c.fillText(stampTxt.toUpperCase(),28,H-28);
@@ -634,6 +674,32 @@ function onScroll(){
 }
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}};
 addEventListener("scroll",req,{passive:true});addEventListener("resize",()=>{lastQ=-1;req()});onScroll();
+
+
+/* pop-up: pintou demais */
+const nudge=document.getElementById("nudge");
+let paintMs=0,lastPT=0,nudgeCount=0,nextNudge=14000;
+function countPaint(w){
+  const t=performance.now(),dt=Math.min(120,t-lastPT);lastPT=t;
+  if(nudge.classList.contains("on")||nudgeCount>=2)return;
+  paintMs+=dt*w;
+  if(paintMs>nextNudge)showNudge();
+}
+function showNudge(){
+  nudgeCount++;nextNudge=paintMs+45000;down=false;hold=null;last=null;
+  if(nudgeCount===2){
+    document.getElementById("nudgeT").textContent="De novo?! :D";
+    document.getElementById("nudgeP").textContent="Você já pichou mais que eu na semana de entrega do TCC. Bora transformar esse talento todo num briefing? :)";
+    document.getElementById("nudgeA").textContent="Beleza, me rendi";
+    document.getElementById("nudgeC").textContent="Deixa eu terminar a obra";
+  }
+  nudge.classList.add("on");nudge.setAttribute("aria-hidden","false");
+}
+function hideNudge(){nudge.classList.remove("on");nudge.setAttribute("aria-hidden","true")}
+document.getElementById("nudgeX").onclick=hideNudge;
+nudge.addEventListener("click",e=>{const b=e.target.closest("[data-nudge]");if(!b)return;
+  hideNudge();if(b.dataset.nudge==="go"&&locked)setLock(false);});
+addEventListener("keydown",e=>{if(e.key==="Escape")hideNudge()});
 
 /* travar a tela pra pintar */
 let locked=false;
