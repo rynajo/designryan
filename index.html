@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#D94A22">
 <title>Ryan Freitas</title>
+<meta name="description" content="Ryan Freitas, diretor de arte em São Paulo. Branding, editorial, embalagem e campanha.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rynajo.github.io/designryan/">
+<meta property="og:title" content="Ryan Freitas · Diretor de arte">
+<meta property="og:description" content="Branding, editorial, embalagem e campanha. Entra e picha a tela :D">
+<meta property="og:image" content="https://rynajo.github.io/designryan/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D94A22'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='42' fill='%23FDF9F7'%3ER%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -175,7 +186,8 @@ html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 /* SOBRE */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
 .about figure{margin:0;position:relative}
-.about figure img{width:100%;border-radius:12px;aspect-ratio:560/700;object-fit:cover;object-position:50% 20%}
+.about figure{max-width:480px}
+.about figure img{width:100%;border-radius:12px;aspect-ratio:1/1;object-fit:cover;background:#111}
 .about figure figcaption{position:absolute;right:-10px;bottom:22px;background:var(--green);color:var(--paper);padding:7px 11px 6px;transform:rotate(-4deg)}
 .about h2{font-size:clamp(52px,7vw,112px);margin-bottom:22px}
 .about h2 em{font-style:normal;color:var(--red)}
@@ -373,7 +385,7 @@ dialog[open]{animation:slide .35s var(--ease)}
   <section class="wrap blk" id="sobre">
     <div class="shead"><h2 class="D">Sobre</h2><span class="lab">Quem faz</span></div>
     <div class="about">
-      <figure><img src="img/ryan.webp" alt="Ryan Freitas rindo, de óculos, camisa branca e gravata preta" loading="lazy"><figcaption class="lab">Esse sou eu</figcaption></figure>
+      <figure><img src="img/ryan-foto.webp" alt="Ryan Freitas sorrindo, de camisa polo preta, em fundo escuro" loading="lazy"><figcaption class="lab">Esse sou eu</figcaption></figure>
       <div>
         <h2 class="D">Oi, eu sou <em>o Ryan.</em></h2>
         <p>Diretor de arte em São Paulo. Gosto de projeto com atitude: tipografia grande, cor forte e um pouco de rua no meio do grid.</p>
