@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
 .lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 
 /* ===== HERO: folha pra pichar ===== */
-.track{position:relative;height:230vh}
+.track{position:relative;height:190vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:var(--red);color:var(--paper)}
 .sheet{position:absolute;inset:0;background:var(--paper);color:var(--ink);transform-origin:50% 50%;will-change:transform;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
 .sheet.rd{border-radius:18px}
@@ -77,7 +77,8 @@ html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 .lang button{border:0;background:none;border-radius:99px;padding:6px 10px 5px;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;color:var(--ink)}
 .lang button[aria-pressed="true"]{background:var(--red);color:var(--paper)}
 .sbar .right{display:flex;align-items:center;gap:10px}
-.mini .right{display:flex;align-items:center;gap:20px;min-width:0}
+.mini .right{display:flex;align-items:center;gap:16px;min-width:0}
+.mini .minicta{min-height:34px;padding:7px 14px 6px;font-size:13px;flex:none}
 .sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
 #tag{transition:opacity .9s ease,transform .9s var(--ease)}
 #tag.out{opacity:0;transform:translateY(10px) scale(.985)}
@@ -93,6 +94,8 @@ html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 .scopy{position:absolute;z-index:1;left:var(--gl);bottom:96px;width:min(290px,60vw);font-size:14px;line-height:1.4;pointer-events:none}
 .scopy p{margin:0 0 .6em}
 .scopy p+p{color:var(--soft)}
+.scopy .jump{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:700;font-size:14px;color:var(--red);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+.scopy .jump:hover{color:var(--ink)}
 .sno{position:absolute;z-index:1;right:var(--gr);bottom:96px;font-size:13px;font-weight:700;pointer-events:none;text-align:right}
 .sno b{display:block;font-family:var(--d);font-weight:400;font-size:44px;line-height:1;color:var(--red)}
 .dock{position:absolute;z-index:6;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-radius:99px;background:rgba(253,249,247,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(26,15,11,.35);border:1px solid var(--line);white-space:nowrap;color:var(--ink)}
@@ -175,15 +178,20 @@ html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 
 /* GRADES */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(18px,2.4vw,32px)}
-.card{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.card{position:relative}
+.card{display:block;text-decoration:none;color:inherit;cursor:pointer}
+.card .direct{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;padding:7px 11px 6px;border-radius:99px;box-shadow:0 6px 16px -8px rgba(26,15,11,.5);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s,background-color .2s,color .2s}
+.card:hover .direct,.card .direct:focus-visible{opacity:1;transform:none}
+.card .direct:hover{background:var(--red);color:var(--paper)}
+@media (hover:none){.card .direct{opacity:1;transform:none}}
 .card .ph{overflow:hidden;border-radius:12px;background:#eee8e2;aspect-ratio:4/3}
 .card .ph img,.card .ph video{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .card:hover .ph img,.card:hover .ph video{transform:scale(1.035)}
 .card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:14px}
 .card .cap b{font-family:var(--d);font-weight:400;font-size:clamp(24px,2.3vw,34px);text-transform:uppercase;line-height:1}
 .card .cap span{color:var(--soft);text-align:right}
-.card .cap b::after{content:"";display:inline-block;width:.6em;height:.6em;margin-left:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h16M12.5 5.5 19 12l-6.5 6.5' fill='none' stroke='%23D94A22' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transition:opacity .2s,transform .25s var(--ease)}
-.card:hover .cap b::after{opacity:1;transform:translateX(4px)}
+.card .cap b::after{content:"";display:inline-block;width:.55em;height:.55em;margin-left:.3em;vertical-align:.08em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.5 18.5 18 6M8.5 6H18v9.5' fill='none' stroke='%23D94A22' stroke-width='2.6' stroke-linecap='square'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;transition:opacity .2s,transform .25s var(--ease)}
+.card:hover .cap b::after{opacity:1;transform:translate(3px,-3px)}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .grid.three .ph{aspect-ratio:1400/1980}
 .grid.three.wide .ph{aspect-ratio:16/10}
@@ -220,7 +228,14 @@ dialog[open]{animation:slide .35s var(--ease)}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
 .dh{position:sticky;top:0;z-index:2;background:var(--red);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px 20px}
 .dh .btn{background:var(--paper);color:var(--red);border-color:var(--paper);min-height:36px;padding:7px 14px 6px}
-.db{padding:28px 20px 56px}
+.db{padding:28px 20px 24px}
+.df{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(18px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) 20px;background:rgba(253,249,247,.96);border-top:1px solid var(--line)}
+.df .sp{flex:1}
+.df .nav{display:flex;gap:8px}
+.df .nav[hidden]{display:none}
+.df .nav .btn{min-height:40px;padding:8px 14px 7px}
+.df .cnt{font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.08em}
+@media (max-width:600px){.df .main{flex:1 1 100%;justify-content:center}.df .sp{display:none}.df .nav{flex:1}.df .nav .btn{flex:1;justify-content:center}.df .cnt{display:none}}
 .db h3{font-size:clamp(48px,7vw,96px);margin-bottom:14px}
 .db p{max-width:58ch;margin:0 0 20px;font-size:17px}
 .db .ctas{display:flex;flex-wrap:wrap;gap:10px}
@@ -242,6 +257,8 @@ dialog[open]{animation:slide .35s var(--ease)}
   .head{font-size:clamp(70px,24vw,130px);transform:translate(-50%,-62%)}
   .scopy{bottom:132px;font-size:13px}
   .scopy p:first-child{display:none}
+  .scopy p#howto{margin-bottom:0}
+  .hint{display:none}
   .sno{bottom:132px}
   .sno b{font-size:34px}
   .hint{bottom:70px}
@@ -273,6 +290,10 @@ dialog[open]{animation:slide .35s var(--ease)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M8.5 6H18v9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7.5 11V7.8a4.5 4.5 0 0 1 9 0V11" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="currentColor"/></symbol>
   <symbol id="i-unlock" viewBox="0 0 24 24"><path d="M7.5 11V7.8a4.5 4.5 0 0 1 8.7-1.6" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5" fill="currentColor"/></symbol>
@@ -297,6 +318,7 @@ dialog[open]{animation:slide .35s var(--ease)}
       <div class="scopy">
         <p>Branding, editorial, embalagem e campanha. São Paulo.</p>
         <p id="howto">Passa o mouse pra pichar. Segura o clique pra escorrer.</p>
+        <a class="jump" href="#trabalhos">Ver trabalhos <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
       <div class="sno">Original desde<b>2004</b></div>
     </div>
@@ -338,7 +360,7 @@ dialog[open]{animation:slide .35s var(--ease)}
 <div class="mini" id="mini">
   <div class="wrap">
     <a class="logo" href="#topo">Ryan Freitas</a>
-    <div class="right"><nav aria-label="Seções"><a href="#pitico">Pitico</a><a href="#trabalhos">Trabalhos</a><a href="#posters">Posters</a><a href="#uiux">UI/UX</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav><div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+    <div class="right"><nav aria-label="Seções"><a href="#pitico">Pitico</a><a href="#trabalhos">Trabalhos</a><a href="#posters">Posters</a><a href="#uiux">UI/UX</a><a href="#sobre">Sobre</a></nav><a class="btn minicta" href="#contato">Contato</a><div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
   </div>
 </div>
 
@@ -409,7 +431,8 @@ dialog[open]{animation:slide .35s var(--ease)}
     <h2 class="D">Bora fazer junto?</h2>
     <div class="mailrow">
       <span id="mail">freitasryan2004@gmail.com</span>
-      <button class="btn" id="copyMail" type="button">Copiar e-mail</button>
+      <a class="btn" id="mailTo" href="mailto:freitasryan2004@gmail.com?subject=Vi%20seu%20portf%C3%B3lio"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg> <span>Mandar e-mail</span></a>
+      <button class="btn ghost" id="copyMail" type="button">Copiar e-mail</button>
       <a class="btn ghost" href="https://linktr.ee/rynajo_" target="_blank" rel="noopener">Freelance ou tempo integral <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
     <div class="foot">
@@ -432,14 +455,19 @@ dialog[open]{animation:slide .35s var(--ease)}
     <div class="ctas" id="dlgCta"></div>
     <div class="gal" id="dlgGal"></div>
   </div>
+  <div class="df">
+    <a class="btn main" id="dlgMain" href="#" target="_blank" rel="noopener"><span id="dlgMainT">Ver no Behance</span> <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+    <span class="sp"></span><span class="cnt" id="dlgCnt"></span>
+    <div class="nav"><button class="btn ghost" type="button" id="dlgPrev"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg> <span>Anterior</span></button><button class="btn ghost" type="button" id="dlgNext"><span>Próximo</span> <svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+  </div>
 </dialog>
 
 <script>
 /* ===== idioma PT / EN ===== */
-const EN={"Trabalhos": "Work", "Sobre": "About", "Contato": "Contact", "Seções": "Sections", "Idioma": "Language", "Redes": "Social", "Abertura: uma folha em branco pra pichar": "Opening: a blank sheet to tag", "Ryan Freitas, diretor de arte": "Ryan Freitas, art director", "Branding, editorial, embalagem e campanha. São Paulo.": "Branding, editorial, packaging and campaigns. São Paulo, Brazil.", "Passa o mouse pra pichar. Segura o clique pra escorrer.": "Move your mouse to spray. Hold the click to make it drip.", "Arrasta de lado pra pichar. Segura pra escorrer.": "Drag sideways to spray. Hold to make it drip.", "Original desde": "Original since", "Original desde 2004": "Original since 2004", "Pichado por você": "Tagged by you", "Do conceito à arte final": "From concept to final art", "Tela travada pra pintar": "Screen locked for painting", "Toque no cadeado pra soltar": "Tap the lock to release", "Fechar e continuar pintando": "Close and keep painting", "Ei, esqueceu de mim? :D": "Hey, forgot about me? :D", "Olha, eu adoro arte de graça, mas isso aqui é meu portfólio, não o muro do vizinho. Pinta à vontade… e depois me contrata, combinado? :)": "Look, I love free art, but this is my portfolio, not your neighbor's wall. Paint all you want… then hire me, deal? :)", "Tá bom, vou te chamar": "Fine, I'll reach out", "Ver trabalhos": "See the work", "Só mais um rabisco": "Just one more scribble", "De novo?! :D": "Again?! :D", "Você já pichou mais que eu na semana de entrega do TCC. Bora transformar esse talento todo num briefing? :)": "You've tagged more than I did in my thesis deadline week. How about turning all that talent into a brief? :)", "Beleza, me rendi": "Okay, I give up", "Deixa eu terminar a obra": "Let me finish my masterpiece", "Trava a tela pra pintar sem rolar": "Lock the screen to paint without scrolling", "Rola a página": "Scroll down", "Cor do spray": "Spray color", "Urucum": "Annatto", "Oliva": "Olive", "Amarelo": "Yellow", "Azul": "Blue", "Lilás": "Lilac", "Preto": "Black", "Travar a tela pra pintar": "Lock the screen to paint", "Destravar a tela": "Unlock the screen", "Travar": "Lock", "Destravar": "Unlock", "Limpar": "Clear", "Salvar arte": "Save art", "Salvando…": "Saving…", "TCC · Belas Artes · 2026": "Thesis project · Belas Artes · 2026", "Revista independente feita por e pra criativos brasileiros. Estrutura de design suíço com a linguagem da rua: papel amassado, spray e pixo. Fiz a marca, a revista, a campanha e o site.": "An independent magazine made by and for Brazilian creatives. A Swiss-style design structure with the language of the street: crumpled paper, spray paint and pixo. I created the brand, the magazine, the campaign and the website.", "Visitar o site da Pitico": "Visit the Pitico website", "Ver no Behance": "View on Behance", "Site da revista": "Magazine website", "Ensaio de capa com o logo": "Cover shoot with the logo", "Animação do logo Pitico": "Pitico logo animation", "Animação tipográfica": "Typographic animation", "Revista folheando": "Flipping through the magazine", "Elementos da marca": "Brand elements", "Paleta de cores": "Color palette", "Logo sobre oliva": "Logo on olive", "Capa": "Cover", "Tipografia": "Typography", "Revista": "Magazine", "Elementos": "Elements", "Paleta": "Palette", "Marca": "Brand", "Ler a revista no site": "Read the magazine online", "A revista": "The magazine", "Edição 01 · São Paulo, 2026": "Issue 01 · São Paulo, 2026", "Seleção": "Selected", "Manipulação de imagem": "Photo manipulation", "Sites e apps": "Websites and apps", "Quem faz": "Who's behind it", "Ryan Freitas sorrindo, de camisa polo preta, em fundo escuro": "Ryan Freitas smiling, wearing a black polo shirt, on a dark background", "Esse sou eu": "That's me", "Oi, eu sou": "Hi, I'm", "o Ryan.": "Ryan.", "Diretor de arte em São Paulo. Gosto de projeto com atitude: tipografia grande, cor forte e um pouco de rua no meio do grid.": "Art director based in São Paulo. I like projects with attitude: big type, bold color and a bit of street in the middle of the grid.", "Faço de identidade visual a revista, de embalagem a campanha, sempre do conceito à arte final. Topo freelance e tempo integral.": "I work on everything from visual identity to magazines, from packaging to campaigns, always from concept to final art. Open to freelance and full-time roles.", "Bora fazer junto?": "Shall we work together?", "Copiar e-mail": "Copy email", "Copiado": "Copied", "Freelance ou tempo integral": "Freelance or full-time", "Fechar": "Close", "Pitico · Revista": "Pitico · Magazine", "TCC · Editorial": "Thesis project · Editorial", "TCC no Centro Universitário Belas Artes de São Paulo (2026). Revista independente feita por e pra criativos brasileiros que estão começando. Direção criativa e editorial, identidade visual, revista impressa, campanha e site.": "Thesis project at Centro Universitário Belas Artes de São Paulo (2026). An independent magazine made by and for Brazilian creatives who are just starting out. Creative and editorial direction, visual identity, printed magazine, campaign and website.", "Branding / Embalagem": "Branding / Packaging", "Identidade visual e embalagens da Z!PO, marca de snacks.": "Visual identity and packaging for Z!PO, a snack brand.", "Campanha / Motion": "Campaign / Motion", "Campanha para Bradesco Vida e Previdência.": "Campaign for Bradesco Vida e Previdência.", "Identidade visual": "Visual identity", "Identidade visual da PIME, disciplina do Centro Universitário Belas Artes de São Paulo.": "Visual identity for PIME, a course at Centro Universitário Belas Artes de São Paulo.", "Coleção de posters de filmes.": "A collection of movie posters.", "30 Anos Suor e Cerveja": "Suor e Cerveja 30 Years", "Estampa / Selo": "Print / Seal", "Camiseta e selo comemorativo dos 30 anos do Suor e Cerveja Futsal, de Guarulhos.": "T-shirt and commemorative seal for the 30th anniversary of Suor e Cerveja Futsal, from Guarulhos.", "10 Anos FGV Finance": "FGV Finance 10 Years", "Selo / Branding": "Seal / Branding", "Selo dos 10 anos da FGV Finance.": "Seal for FGV Finance's 10th anniversary.", "Poster Cerveja Spaten, Ambev.": "Spaten beer poster, Ambev.", "Poster Coca-Cola.": "Coca-Cola poster.", "Sapo Mágico": "Magic Frog", "Treino de manipulação de imagem. O sapo foi gerado com IA e o resto montado à mão.": "Photo manipulation practice. The frog was generated with AI and the rest was composed by hand.", "Poster Prevenção": "Prevention Poster", "Poster / Estudo": "Poster / Study", "Como eu faria um poster sobre prevenção para o Governo.": "How I would design a prevention poster for the Brazilian government.", "Textura 3D": "3D Texture", "Linguagem visual · 2023": "Visual language · 2023", "Linguagem visual com textura 3D no Illustrator.": "Visual language with 3D textures in Illustrator.", "UI/UX · TCC Etec": "UI/UX · Etec thesis project", "Projeto de TCC na Etec. Biblioteca virtual com acervo, resenhas e comunidade de leitores.": "Thesis project at Etec. A virtual library with a book collection, reviews and a reader community.", "Abrir no Figma": "Open in Figma", "Agendamento Etec": "Etec Scheduling", "UI/UX · Site": "UI/UX · Website", "Site para agendamento na Etec.": "Scheduling website for Etec.", "Redesign do app do McDonald's.": "Redesign of the McDonald's app."};
+const EN={"Trabalhos": "Work", "Sobre": "About", "Contato": "Contact", "Seções": "Sections", "Idioma": "Language", "Redes": "Social", "Abertura: uma folha em branco pra pichar": "Opening: a blank sheet to tag", "Ryan Freitas, diretor de arte": "Ryan Freitas, art director", "Branding, editorial, embalagem e campanha. São Paulo.": "Branding, editorial, packaging and campaigns. São Paulo, Brazil.", "Passa o mouse pra pichar. Segura o clique pra escorrer.": "Move your mouse to spray. Hold the click to make it drip.", "Arrasta de lado pra pichar. Segura pra escorrer.": "Drag sideways to spray. Hold to make it drip.", "Original desde": "Original since", "Original desde 2004": "Original since 2004", "Pichado por você": "Tagged by you", "Do conceito à arte final": "From concept to final art", "Tela travada pra pintar": "Screen locked for painting", "Toque no cadeado pra soltar": "Tap the lock to release", "Fechar e continuar pintando": "Close and keep painting", "Ei, esqueceu de mim? :D": "Hey, forgot about me? :D", "Olha, eu adoro arte de graça, mas isso aqui é meu portfólio, não o muro do vizinho. Pinta à vontade… e depois me contrata, combinado? :)": "Look, I love free art, but this is my portfolio, not your neighbor's wall. Paint all you want… then hire me, deal? :)", "Tá bom, vou te chamar": "Fine, I'll reach out", "Ver trabalhos": "See the work", "Só mais um rabisco": "Just one more scribble", "De novo?! :D": "Again?! :D", "Você já pichou mais que eu na semana de entrega do TCC. Bora transformar esse talento todo num briefing? :)": "You've tagged more than I did in my thesis deadline week. How about turning all that talent into a brief? :)", "Beleza, me rendi": "Okay, I give up", "Deixa eu terminar a obra": "Let me finish my masterpiece", "Trava a tela pra pintar sem rolar": "Lock the screen to paint without scrolling", "Rola a página": "Scroll down", "Cor do spray": "Spray color", "Urucum": "Annatto", "Oliva": "Olive", "Amarelo": "Yellow", "Azul": "Blue", "Lilás": "Lilac", "Preto": "Black", "Travar a tela pra pintar": "Lock the screen to paint", "Destravar a tela": "Unlock the screen", "Travar": "Lock", "Destravar": "Unlock", "Limpar": "Clear", "Salvar arte": "Save art", "Salvando…": "Saving…", "TCC · Belas Artes · 2026": "Thesis project · Belas Artes · 2026", "Revista independente feita por e pra criativos brasileiros. Estrutura de design suíço com a linguagem da rua: papel amassado, spray e pixo. Fiz a marca, a revista, a campanha e o site.": "An independent magazine made by and for Brazilian creatives. A Swiss-style design structure with the language of the street: crumpled paper, spray paint and pixo. I created the brand, the magazine, the campaign and the website.", "Visitar o site da Pitico": "Visit the Pitico website", "Ver no Behance": "View on Behance", "Site da revista": "Magazine website", "Ensaio de capa com o logo": "Cover shoot with the logo", "Animação do logo Pitico": "Pitico logo animation", "Animação tipográfica": "Typographic animation", "Revista folheando": "Flipping through the magazine", "Elementos da marca": "Brand elements", "Paleta de cores": "Color palette", "Logo sobre oliva": "Logo on olive", "Capa": "Cover", "Tipografia": "Typography", "Revista": "Magazine", "Elementos": "Elements", "Paleta": "Palette", "Marca": "Brand", "Ler a revista no site": "Read the magazine online", "A revista": "The magazine", "Edição 01 · São Paulo, 2026": "Issue 01 · São Paulo, 2026", "Seleção": "Selected", "Manipulação de imagem": "Photo manipulation", "Sites e apps": "Websites and apps", "Quem faz": "Who's behind it", "Ryan Freitas sorrindo, de camisa polo preta, em fundo escuro": "Ryan Freitas smiling, wearing a black polo shirt, on a dark background", "Esse sou eu": "That's me", "Oi, eu sou": "Hi, I'm", "o Ryan.": "Ryan.", "Diretor de arte em São Paulo. Gosto de projeto com atitude: tipografia grande, cor forte e um pouco de rua no meio do grid.": "Art director based in São Paulo. I like projects with attitude: big type, bold color and a bit of street in the middle of the grid.", "Faço de identidade visual a revista, de embalagem a campanha, sempre do conceito à arte final. Topo freelance e tempo integral.": "I work on everything from visual identity to magazines, from packaging to campaigns, always from concept to final art. Open to freelance and full-time roles.", "Bora fazer junto?": "Shall we work together?", "Copiar e-mail": "Copy email", "Copiado": "Copied", "Freelance ou tempo integral": "Freelance or full-time", "Fechar": "Close", "Pitico · Revista": "Pitico · Magazine", "TCC · Editorial": "Thesis project · Editorial", "TCC no Centro Universitário Belas Artes de São Paulo (2026). Revista independente feita por e pra criativos brasileiros que estão começando. Direção criativa e editorial, identidade visual, revista impressa, campanha e site.": "Thesis project at Centro Universitário Belas Artes de São Paulo (2026). An independent magazine made by and for Brazilian creatives who are just starting out. Creative and editorial direction, visual identity, printed magazine, campaign and website.", "Branding / Embalagem": "Branding / Packaging", "Identidade visual e embalagens da Z!PO, marca de snacks.": "Visual identity and packaging for Z!PO, a snack brand.", "Campanha / Motion": "Campaign / Motion", "Campanha para Bradesco Vida e Previdência.": "Campaign for Bradesco Vida e Previdência.", "Identidade visual": "Visual identity", "Identidade visual da PIME, disciplina do Centro Universitário Belas Artes de São Paulo.": "Visual identity for PIME, a course at Centro Universitário Belas Artes de São Paulo.", "Coleção de posters de filmes.": "A collection of movie posters.", "30 Anos Suor e Cerveja": "Suor e Cerveja 30 Years", "Estampa / Selo": "Print / Seal", "Camiseta e selo comemorativo dos 30 anos do Suor e Cerveja Futsal, de Guarulhos.": "T-shirt and commemorative seal for the 30th anniversary of Suor e Cerveja Futsal, from Guarulhos.", "10 Anos FGV Finance": "FGV Finance 10 Years", "Selo / Branding": "Seal / Branding", "Selo dos 10 anos da FGV Finance.": "Seal for FGV Finance's 10th anniversary.", "Poster Cerveja Spaten, Ambev.": "Spaten beer poster, Ambev.", "Poster Coca-Cola.": "Coca-Cola poster.", "Sapo Mágico": "Magic Frog", "Treino de manipulação de imagem. O sapo foi gerado com IA e o resto montado à mão.": "Photo manipulation practice. The frog was generated with AI and the rest was composed by hand.", "Poster Prevenção": "Prevention Poster", "Poster / Estudo": "Poster / Study", "Como eu faria um poster sobre prevenção para o Governo.": "How I would design a prevention poster for the Brazilian government.", "Textura 3D": "3D Texture", "Linguagem visual · 2023": "Visual language · 2023", "Linguagem visual com textura 3D no Illustrator.": "Visual language with 3D textures in Illustrator.", "UI/UX · TCC Etec": "UI/UX · Etec thesis project", "Projeto de TCC na Etec. Biblioteca virtual com acervo, resenhas e comunidade de leitores.": "Thesis project at Etec. A virtual library with a book collection, reviews and a reader community.", "Abrir no Figma": "Open in Figma", "Agendamento Etec": "Etec Scheduling", "UI/UX · Site": "UI/UX · Website", "Site para agendamento na Etec.": "Scheduling website for Etec.", "Redesign do app do McDonald's.": "Redesign of the McDonald's app.", "Anterior": "Previous", "Próximo": "Next", "Mandar e-mail": "Send email"};
 let LANG="pt";
 try{const q=new URLSearchParams(location.search).get("lang");const st=localStorage.getItem("rf-lang");LANG=(q==="en"||q==="pt")?q:(st||((navigator.language||"pt").toLowerCase().startsWith("pt")?"pt":"en"))}catch(e){}
-const RX=[[/^Abrir revista, página (\d+)$/,"Open magazine, page $1"],[/^Pichado por você · (.*)$/,"Tagged by you · $1"]];
+const RX=[[/^(.*), Abrir no Figma$/,(m,a)=>T(a)+", Open in Figma"],[/^(.*), Ver no Behance$/,(m,a)=>T(a)+", View on Behance"],[/^(.*) · (Behance|Figma)$/,(m,a,b)=>T(a)+" · "+b],[/^Abrir revista, página (\d+)$/,"Open magazine, page $1"],[/^Pichado por você · (.*)$/,"Tagged by you · $1"]];
 function T(s){if(LANG!=="en"||!s)return s;const k=s.trim();if(EN[k])return s.replace(k,EN[k]);for(const[r,o]of RX)if(r.test(k))return s.replace(k,k.replace(r,o));return s}
 const _tx=new WeakMap(),_at=new WeakMap();
 function applyLang(root){
@@ -455,6 +483,7 @@ function setLang(l){
   document.documentElement.lang=l==="en"?"en":"pt-BR";
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   applyLang(document.body);
+  const mt=document.getElementById("mailTo");if(mt)mt.href="mailto:freitasryan2004@gmail.com?subject="+encodeURIComponent(l==="en"?"I saw your portfolio":"Vi seu portfólio");
   if(typeof ins!=="undefined"){ins.forEach((x,i)=>split(x,curFR()[fi][i]));fitHead()}
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".lang button");if(b){e.preventDefault();setLang(b.dataset.l)}});
@@ -484,7 +513,7 @@ const P={
 };
 const isVid=s=>s.endsWith(".mp4");
 const media=(s,poster,auto)=>isVid(s)?`<video src="${s}" ${poster?`poster="${poster}"`:""} muted loop playsinline ${auto?"autoplay":"controls"}></video>`:`<img src="${s}" alt="" loading="lazy">`;
-const card=k=>{const p=P[k];return `<button class="card" type="button" data-k="${k}"><div class="ph">${media(p.cover,p.poster,1)}</div><div class="cap"><b>${p.t}</b><span class="lab">${p.tags}</span></div></button>`};
+const card=k=>{const p=P[k],fig=/figma/.test(p.url),dest=fig?"Figma":"Behance";return `<a class="card" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.t}, ${fig?"Abrir no Figma":"Ver no Behance"}"><div class="ph">${media(p.cover,p.poster,1)}</div><div class="cap"><b>${p.t}</b><span class="lab">${p.tags} · ${dest}</span></div></a>`};
 
 document.querySelector(".pit-logo").innerHTML=`<path d="M95.9,498.29v91.21L0,601.57V128.09c22.13-4.69,40.91-6.71,60.36-6.71,81.15,0,153.58,44.26,153.58,186.44,0,124.74-54.32,174.37-118.03,190.46ZM137.56,311.18c0-57.67-14.96-103.95-47.02-125.41v250.15c28.85-22.8,47.02-66.39,47.02-124.74Z"/><path d="M216.61,54.99c0-31.52,23.47-54.99,54.32-54.99s53.65,23.47,53.65,54.99-23.48,54.99-53.65,54.99-54.32-23.47-54.32-54.99ZM223.32,126.08h95.9v370.19h-95.9V126.08Z"/><path d="M424.51,500.97c-44.26,0-80.47-28.17-80.47-97.25v-184.43h-30.18L439.26,29.51v96.57h59.02l-12.74,93.22h-46.28v162.3c0,18.11,8.72,26.16,22.13,26.16,8.72,0,18.11-3.35,27.5-10.06l-6.7,89.87c-17.44,10.73-39.57,13.41-57.68,13.41Z"/><path d="M495.59,54.99c0-31.52,23.47-54.99,54.32-54.99s53.65,23.47,53.65,54.99-23.48,54.99-53.65,54.99-54.32-23.47-54.32-54.99ZM502.3,126.08h95.9v370.19h-95.9V126.08Z"/><path d="M606.91,314.53c0-126.75,40.91-193.15,117.36-193.15,12.07,0,26.15,3.35,35.54,7.38l8.72,91.88c-8.05-4.7-14.08-6.71-22.8-6.71-26.15,0-40.24,32.19-40.24,94.56,0,66.39,14.08,99.93,40.91,99.93,7.38,0,14.08-2.01,22.13-6.04l-8.72,87.85c-10.73,6.71-28.84,10.73-43.59,10.73-71.09,0-109.31-64.38-109.31-186.44Z"/><path d="M763.18,311.18c0-116.69,45.61-189.79,111.33-189.79s107.3,73.77,107.3,189.79-44.93,189.79-110.66,189.79-107.97-73.77-107.97-189.79ZM893.63,311.18c0-52.98-5.62-89.86-21.57-126.08-15.94,36.21-21.56,73.1-21.56,126.08s5.62,89.87,21.56,126.08c15.94-36.21,21.57-73.77,21.57-126.08Z"/>`;
 document.getElementById("pages").innerHTML=[0,1,3,6,10,16].map(i=>`<button type="button" data-k="pitRev" data-i="${i}" aria-label="Abrir revista, página ${i+1}"><img src="${REV[i]}" alt="" loading="lazy"></button>`).join("");
@@ -498,15 +527,30 @@ copyMail.addEventListener("click",()=>{const ok=()=>{copyMail.textContent=T("Cop
   try{navigator.clipboard.writeText(mail.textContent).then(ok,()=>getSelection().selectAllChildren(mail))}catch(e){getSelection().selectAllChildren(mail)}});
 
 const dlg=document.getElementById("dlg");
-document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const p=P[b.dataset.k];
+const ORDER=["pitRev"];
+let curK=null;
+function openProject(k,i){
+  const p=P[k];curK=k;
   dlgTitle.textContent=p.t;dlgText.textContent=p.txt;dlgTags.textContent=p.tags;
   const links=p.links||[[p.lk||"Ver no Behance",p.url]];
-  dlgCta.innerHTML=links.map(([l,u],i)=>`<a class="btn ${i?"ghost":""}" href="${u}" target="_blank" rel="noopener">${l} <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>`).join("");
+  dlgCta.innerHTML=links.slice(1).map(([l,u])=>`<a class="btn ghost" href="${u}" target="_blank" rel="noopener">${l} <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>`).join("");
+  dlgMain.href=links[0][1];dlgMainT.textContent=links[0][0];
+  const n=ORDER.indexOf(k);dlgCnt.textContent=ORDER.length>1?pad(n+1)+" / "+pad(ORDER.length):"";document.querySelector(".df .nav").hidden=ORDER.length<2;
   dlgGal.className="gal"+(p.two?" two":"");
-  dlgGal.innerHTML=p.gal.map(s=>media(s,null,1)).join("");applyLang(dlg);dlg.showModal();dlg.scrollTop=0;
-  const i=+b.dataset.i;if(i>0&&dlgGal.children[i])requestAnimationFrame(()=>dlgGal.children[i].scrollIntoView({block:"center"}));});
-dlgX.onclick=()=>dlg.close();
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+  dlgGal.innerHTML=p.gal.map(s=>media(s,null,1)).join("");applyLang(dlg);
+  if(!dlg.open){dlg.showModal();try{history.pushState({dlg:1},"")}catch(e){}}
+  dlg.scrollTop=0;
+  if(i>0&&dlgGal.children[i])requestAnimationFrame(()=>dlgGal.children[i].scrollIntoView({block:"center"}));
+}
+const step=d=>{const n=ORDER.indexOf(curK);openProject(ORDER[(n+d+ORDER.length)%ORDER.length],0)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;openProject(b.dataset.k,+b.dataset.i||0)});
+dlgPrev.onclick=()=>step(-1);dlgNext.onclick=()=>step(1);
+function closeDlg(){if(!dlg.open)return;if(history.state&&history.state.dlg){history.back()}else dlg.close()}
+dlgX.onclick=closeDlg;
+dlg.addEventListener("click",e=>{if(e.target===dlg)closeDlg()});
+dlg.addEventListener("cancel",e=>{e.preventDefault();closeDlg()});
+addEventListener("popstate",()=>{if(dlg.open)dlg.close()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
 
 /* ===================== SPRAY ===================== */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
